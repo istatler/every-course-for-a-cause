@@ -1,0 +1,63 @@
+# Every Course for a Cause
+
+The website for Cody Nelson's trip to play every golf club on New Zealand's
+South Island, raising money for BetterMan.
+
+It's a plain static site. No framework and nothing to install apart from
+Python 3, which is only needed to rebuild the pages.
+
+## Updating after a round
+
+1. Open `data/clubs.json` and find the club.
+2. Fill in what you have:
+
+   ```json
+   "played": "2027-01-14",
+   "score": 82,
+   "kiwis": 4,
+   "video": "https://www.youtube.com/watch?v=...",
+   "note": "Lost the match on the last. Great pie."
+   ```
+
+   `played` is the date as YYYY-MM-DD. The rest can stay `null`.
+3. Run `python build.py`.
+4. Commit and push.
+
+The build rewrites the home page, the five district pages, the page for each
+club, the sitemap and the map data, so the totals, the scorecard and the pins
+all stay in step. The club's own page picks up the date, score, rating, note
+and video.
+
+## Adding or removing a club
+
+Add or delete its line in `data/clubs.json` and rebuild. Every count on the
+site comes from that file. `district` has to be one of Tasman, Canterbury,
+Aorangi, Otago or Southland, and `area` is the heading the club sits under on
+its district page. `id` becomes the club's web address, so don't change one
+after the site is live. `address` and `website` are optional.
+
+If a club's hole count is unknown, leave `holes` as `null` and the site says
+it's still to be confirmed.
+
+## Changing the words
+
+Page copy lives in `templates/`. District blurbs and the FAQ are near the top
+of `build.py`. A few of the district blurbs name particular clubs, so reread
+them if the club list changes. Don't edit `index.html` or the district folders
+directly, the next build will overwrite them.
+
+## Where things come from
+
+- Club list, addresses and websites: Golf New Zealand's club directory (clubs
+  with their own course). Dead links and Facebook pages were left out.
+- Pin positions and map tiles: OpenStreetMap contributors (ODbL).
+- Coastline: Natural Earth (public domain).
+- Map library: Leaflet (BSD 2-Clause), in `assets/vendor/leaflet`.
+- Fonts: Besley and National Park, both under the SIL Open Font License. The licence
+  files are in `assets/fonts`.
+
+## Going live
+
+The pages point their canonical URL at `https://everycourseforacause.com/`.
+While the site is on a `github.io` address it marks itself `noindex`, so the
+preview doesn't end up in Google ahead of the real domain.

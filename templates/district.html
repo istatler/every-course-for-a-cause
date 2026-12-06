@@ -1,0 +1,43 @@
+<section class="district-page wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{{name}} golf courses</span></nav>
+  <div class="split">
+    <div>
+      <p class="label">{{name}} golf district · {{n}} clubs</p>
+      <h1>{{h1}}</h1>
+      <p class="lead">{{lead}}</p>
+      <p>{{more}}</p>
+      <dl class="stats">{{stats}}</dl>
+      <p class="actions">
+        <a class="btn btn-flag" href="../#district={{slug}}">Open the course map</a>
+        <a class="btn" href="../#match">Play me at your club</a>
+      </p>
+    </div>
+    <figure class="hero-map small">
+      {{island}}
+      <figcaption><span class="key"><span class="pin todo"></span>to play <span class="pin done"></span>played</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap district-table">
+  <h2>Every {{name}} golf course, by area</h2>
+  <p>I’m Cody Nelson, and I’m playing all {{n}} of these between January and June 2027 to raise money for <a href="{{betterman}}" rel="noopener">BetterMan</a> and men’s mental health. Each club has its own page, where the story, the score and the film go after the round.</p>
+  <ul class="jumps" aria-label="Jump to an area">{{jumps}}</ul>
+  {{blocks}}
+  <p class="fine">Club list from Golf New Zealand’s directory.{{holes_note}}</p>
+</section>
+
+<section class="board member">
+  <div class="wrap">
+    <div>
+      <h2>Play your golf in {{name}}?</h2>
+      <p>I’d like a match at your club. For each charity match against a local, I plan to donate $100 to BetterMan for men’s mental health, in the winner’s name.</p>
+    </div>
+    <a class="btn btn-light" href="../#match">Fill in the match card</a>
+  </div>
+</section>
+
+<nav class="pager wrap" aria-label="Other districts">
+  <a href="../{{prev_slug}}/"><span>Previous district</span>{{prev_name}}</a>
+  <a href="../{{next_slug}}/"><span>Next district</span>{{next_name}}</a>
+</nav>

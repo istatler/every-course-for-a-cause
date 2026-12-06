@@ -1,0 +1,28 @@
+<section class="club-page wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">{{district}} golf courses</a> <span aria-hidden="true">/</span> <span aria-current="page">{{name}}</span></nav>
+  <div class="split">
+    <div>
+      <p class="label">{{area}} · {{district}} golf district</p>
+      <h1>{{name}}</h1>
+      <p class="lead">{{lead}}</p>
+      <div class="story">{{story}}</div>
+      <div class="near">
+        <h2>{{near_title}}</h2>
+        <ol class="near-list">{{near}}</ol>
+        <p class="fine">Distances are in a straight line on the map, so the trip by road will be longer.</p>
+      </div>
+    </div>
+    <div>
+      <figure class="hero-map club-map">
+        {{island}}
+        <figcaption><span class="key"><span class="pin on"></span>{{short}} <span class="pin todo"></span>other clubs</span></figcaption>
+      </figure>
+      <dl class="ledger facts">{{facts}}</dl>
+    </div>
+  </div>
+</section>
+
+<nav class="pager wrap" aria-label="Other {{district}} clubs">
+  <a href="../{{prev_url}}/"><span>Previous club</span>{{prev_name}}</a>
+  <a href="../{{next_url}}/"><span>Next club</span>{{next_name}}</a>
+</nav>
