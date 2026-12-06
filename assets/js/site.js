@@ -129,13 +129,18 @@
     count.textContent = ids.length;
     countWord.textContent = ids.length === 1 ? 'club' : 'clubs';
     clear.hidden = !(q.value || fDistrict.value || fState.value);
+    if (fit) list.scrollTop = 0;
 
-    if (!ids.length && !empty) {
-      empty = document.createElement('li');
-      empty.className = 'empty';
-      empty.textContent = 'No club matches that. Try a town name, or clear the filters.';
-      list.appendChild(empty);
-    } else if (ids.length && empty) {
+    if (!ids.length) {
+      if (!empty) {
+        empty = document.createElement('li');
+        empty.className = 'empty';
+        list.appendChild(empty);
+      }
+      empty.textContent = fState.value === 'done' && !clubs.some(function (c) { return c.p; })
+        ? 'Nothing played yet. The first round is in January 2027.'
+        : 'No club matches that. Try a town name, or clear the filters.';
+    } else if (empty) {
       empty.remove();
       empty = null;
     }

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /templates/
+Disallow: /data/
+Disallow: /build.py
 
 Sitemap: https://everycourseforacause.com/sitemap.xml

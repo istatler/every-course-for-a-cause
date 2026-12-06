@@ -228,8 +228,8 @@ def by_name(c):
 
 def short(c):
     """'Wanaka Golf Club' -> 'Wanaka' for running text."""
-    s = re.sub(r"\s+((Resort &|District|Country) )?(Golf Club|Golf Course|Country Club|Golf Park|Golf Centre)$", "", c["name"])
-    return re.sub(r"\s+High Country Resort$", "", s)
+    return re.sub(r"\s+(High Country )?((Resort &|Resort|District|Country) )?"
+                  r"(Golf Club|Golf Course|Country Club|Golf Park|Golf Centre)$", "", c["name"])
 
 
 def holes_text(h):

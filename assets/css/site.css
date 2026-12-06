@@ -196,13 +196,14 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .scorecard .sum th, .scorecard .sum td { background: var(--rough); border-top: 1.5px solid var(--ink); }
 .scorecard a { display: inline-block; padding: .45rem 0; text-decoration-color: var(--rule); }
 
-@media (max-width: 899px) {
+@media (max-width: 999px) {
   .scorecard { table-layout: fixed; }
   .scorecard th, .scorecard td { padding: .45rem .5rem; }
-  .scorecard th:first-child { width: 36%; padding-left: .8rem; }
+  .scorecard th:first-child { width: 43%; padding-left: .8rem; }
+  .scorecard tbody th { font-size: .98rem; letter-spacing: .045em; }
   .scorecard thead th { font-size: .92rem; line-height: 1.15; }
 }
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   /* turn the table on its side so it reads like a real card: districts across, total at the end */
   .scorecard { display: grid; grid-template-columns: minmax(0, .9fr) repeat(6, minmax(0, 1fr)); }
   .scorecard thead, .scorecard tbody { display: contents; }
@@ -269,7 +270,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .club-list li > a:focus-visible { outline-offset: -3px; }
 .club-list li.on > a { background: var(--ink); color: var(--card); }
 .club-list li.on .club-meta { color: #c7d2c6; }
-.club-list li.on .pin { border-color: var(--card); }
+.club-list li.on > a .pin { border-color: var(--card); }
 .club-name { font-weight: 600; line-height: 1.3; }
 .club-meta { grid-column: 2; font-size: .88rem; color: var(--ink-soft); }
 .club-list .empty { padding: 1.4rem 1.1rem; color: var(--ink-soft); }
@@ -423,6 +424,9 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
   .masthead nav a { padding: .8rem 0; border-bottom: 1px solid var(--rule); font-size: 1.05rem; }
   .masthead nav .nav-follow { margin-top: .9rem; text-align: center; padding: .8rem; }
 }
+@media (max-width: 1000px) {
+  .hero-map figcaption, .hero-map figcaption:has(.ahead) { position: static; justify-items: start; text-align: left; margin-top: .6rem; }
+}
 @media (max-width: 900px) {
   .split, .hero, .match-grid, .club-page .split { grid-template-columns: 1fr; }
   .hero-map { max-width: 30rem; margin-inline: auto; width: 100%; }
@@ -453,6 +457,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
   .d-num { grid-row: 3; }
   .d-num b { font-size: 1.2rem; }
   .d-num + .d-num { justify-self: start; }
+  .district-rows .more { grid-column: 2 / -1; justify-self: start; margin-top: .35rem; }
   .ledger > div { grid-template-columns: 1fr; row-gap: .4rem; }
   .facts > div { grid-template-columns: 7rem minmax(0, 1fr); }
   .near-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: .5rem 1rem; }
