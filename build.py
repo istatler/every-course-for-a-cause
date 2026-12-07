@@ -19,6 +19,9 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "https://everycourseforacause.com/"
 BRAND = "Every Course for a Cause"
 # Everything that changes with the chapter (place, dates, charity, fundraiser, socials) is in one file.
+# changes whenever the scripts, styles or data do, so browsers never run a stale copy
+import hashlib
+VER = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ("assets/js/site.js", "assets/css/site.css", "data/clubs.json", "data/chapter.json"))).hexdigest()[:8]
 CHAPTER = json.loads((ROOT / "data" / "chapter.json").read_text(encoding="utf-8"))
 INSTAGRAM = CHAPTER["social"]["instagram"]
 INSTAGRAM_DM = CHAPTER["social"]["instagram_dm"]
@@ -446,7 +449,7 @@ def main():
     common = dict(
         total=total, played=played, nine=nine, eighteen=eighteen, year=today.year,
         instagram=INSTAGRAM, instagram_dm=INSTAGRAM_DM, youtube=YOUTUBE, betterman=BETTERMAN,
-        charity=CHARITY, charity_about=CHAPTER["charity"]["about"], chapter=CHAPTER["chapter"],
+        ver=VER, charity=CHARITY, charity_about=CHAPTER["charity"]["about"], chapter=CHAPTER["chapter"],
         place=CHAPTER["place"], starts=CHAPTER["starts"], helpline=CHAPTER["helpline"],
         match_rule=MATCH_RULE, fundraiser=fundraiser_html(),
         site=SITE, districts_n=len(DISTRICTS), kiwi=kiwi_row(4.5),
@@ -567,7 +570,7 @@ def main():
         title=f"{BRAND} | {total} South Island Golf Clubs",
         description=desc, og_title=f"{BRAND}: all {total} South Island golf clubs, one trip",
         head=head_tags(SITE, ld), content=home,
-        scripts='<script src="assets/js/clubs.js" defer></script><script src="assets/js/site.js" defer></script>',
+        scripts=f'<script src="assets/js/clubs.js?v={VER}" defer></script><script src="assets/js/site.js?v={VER}" defer></script>',
     ))
 
     # ---------- district pages ----------
@@ -648,7 +651,7 @@ def main():
             "base.html", **common, root="../", home="../",
             title=esc(title), description=desc_d, og_title=esc(d["h1"]),
             head=head_tags(url, ld_d), content=page,
-            scripts='<script src="../assets/js/site.js" defer></script>',
+            scripts=f'<script src="../assets/js/site.js?v={VER}" defer></script>',
         ))
 
         # ---------- a page for every club ----------
@@ -753,7 +756,7 @@ def main():
                 title=esc(c_title), description=esc(c_desc),
                 og_title=esc(f'{c["name"]}: one of {total} South Island golf clubs'),
                 head=head_tags(c_url, ld_c), content=page_c,
-                scripts='<script src="../../assets/js/site.js" defer></script>',
+                scripts=f'<script src="../../assets/js/site.js?v={VER}" defer></script>',
             ))
 
     # ---------- 404 and sitemap ----------
@@ -766,7 +769,7 @@ def main():
         title=f"Out of bounds | {BRAND}",
         description="That page isn’t on the card.", og_title="Out of bounds",
         head='<meta name="robots" content="noindex">\n' + base,
-        scripts='<script src="assets/js/site.js" defer></script>',
+        scripts=f'<script src="assets/js/site.js?v={VER}" defer></script>',
         content=('<section class="lost wrap"><p class="label">404 · Out of bounds</p>'
                  '<h1>That one’s gone over the fence.</h1>'
                  '<p class="lead">The page you were after isn’t here. Take a drop and head back to the first tee.</p>'

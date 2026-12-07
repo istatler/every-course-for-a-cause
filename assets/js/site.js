@@ -358,10 +358,12 @@
     });
     // Rest the pointer on the map and the scroll wheel zooms it; passing over it while scrolling the page doesn't.
     var dwell = null;
-    box.addEventListener('mouseenter', function () {
-      dwell = setTimeout(function () { map.scrollWheelZoom.enable(); }, 350);
+    // (mousemove, not mouseenter: the pointer is often already over the map when it finishes loading)
+    box.addEventListener('mousemove', function () {
+      if (dwell || map.scrollWheelZoom.enabled()) return;
+      dwell = setTimeout(function () { map.scrollWheelZoom.enable(); }, 250);
     });
-    box.addEventListener('mouseleave', function () { clearTimeout(dwell); map.scrollWheelZoom.disable(); });
+    box.addEventListener('mouseleave', function () { clearTimeout(dwell); dwell = null; map.scrollWheelZoom.disable(); });
 
     clubs.forEach(function (c) {
       var m = L.circleMarker(c.ll, markerStyle(c, false));
