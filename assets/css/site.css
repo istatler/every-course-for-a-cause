@@ -54,7 +54,7 @@
   --ink: #14231b;
   --ink-soft: #46574c;
   --fairway: #1d5b3a;
-  --board: #0f2a1d;       /* painted club noticeboard */
+  --board: #10233f;       /* club navy, the same as the caps */
   --flag: #d63d1e;
   --flag-deep: #a92d12;
   --tussock: #e4b23a;
@@ -229,7 +229,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 }
 .board .label { color: var(--tussock); }
 .board a:hover { color: var(--tussock); }
-.board .fine { color: #b9c7ba; }
+.board .fine { color: #bcc6d4; }
 .partner { border: 1.5px solid rgba(239, 242, 233, .35); border-radius: 6px; padding: clamp(1.4rem, 3vw, 2.2rem); background: rgba(255, 255, 255, .035); }
 .partner h3 { font-size: 2rem; font-weight: 800; }
 .partner .fine { margin-bottom: 0; }
@@ -335,7 +335,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
 .footer li a { display: inline-block; padding: .45rem 0; }
 .footer a:hover { color: var(--tussock); }
-.footer .fine { grid-column: 1 / -1; color: #b9c7ba; border-top: 1px solid rgba(239, 242, 233, .22); padding-top: 1.2rem; margin: 1rem 0 0; max-width: none; }
+.footer .fine { grid-column: 1 / -1; color: #bcc6d4; border-top: 1px solid rgba(239, 242, 233, .22); padding-top: 1.2rem; margin: 1rem 0 0; max-width: none; }
 
 /* ---------- district pages ---------- */
 .district-page, .club-page { padding-block: 1.6rem clamp(2rem, 4vw, 3rem); }
