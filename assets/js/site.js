@@ -264,7 +264,8 @@
     if (dots[selected]) dots[selected].classList.add('on');
     if (markers[selected]) {
       markers[selected].setStyle(markerStyle(c, true)).bringToFront();
-      if (opts.pan !== false) map.setView(c.ll, Math.max(map.getZoom(), 10), { animate: true });
+      // zoom right in, so the satellite view shows the course itself
+      map.setView(c.ll, Math.max(map.getZoom(), 15), { animate: true });
     }
     showCard(c);
   }
@@ -321,7 +322,7 @@
     var touch = L.Browser.mobile;
     box.textContent = '';
     // On a phone a one-finger drag should scroll the page, not the map, until the map is tapped.
-    map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, minZoom: 5, maxZoom: 16 });
+    map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, minZoom: 5, maxZoom: 18 });
     var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
     var imagery = L.layerGroup([
       L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {

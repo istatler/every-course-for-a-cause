@@ -62,3 +62,16 @@ directly, the next build will overwrite them.
 The pages point their canonical URL at `https://everycourseforacause.com/`.
 While the site is on a `github.io` address it marks itself `noindex`, so the
 preview doesn't end up in Google ahead of the real domain.
+
+## Chapter settings
+
+`data/chapter.json` holds what changes from one chapter to the next: the place and dates, the charity
+(name, link, description), the match amount, the helpline line and the social links.
+
+Its `fundraiser` block drives the giving panel near the top of the home page:
+
+- `page`: the Givealittle page link. Adds the Donate button.
+- `widget`: the `src` of Givealittle's embed (Share → Embed on the page). Shows their live total.
+- `raised`, `goal`, `as_of`: optional numbers for the site's own progress bar.
+
+Run `python build.py` after changing it.

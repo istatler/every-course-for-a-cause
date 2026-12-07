@@ -236,6 +236,11 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .partner { border: 1.5px solid rgba(239, 242, 233, .35); border-radius: 6px; padding: clamp(1.4rem, 3vw, 2.2rem); background: rgba(255, 255, 255, .035); }
 .partner h3 { font-size: 2rem; font-weight: 800; }
 .partner .fine { margin-bottom: 0; }
+.raised { font-size: 1.05rem; margin-bottom: .6rem; }
+.raised b { font: 800 1.7rem/1.1 var(--display); display: block; }
+.meter { height: .8rem; border: 1.5px solid rgba(239, 242, 233, .6); border-radius: 99px; overflow: hidden; margin-bottom: 1.2rem; }
+.meter span { display: block; height: 100%; background: var(--tussock); }
+.give-widget { width: 100%; max-width: 300px; height: 500px; border: 0; border-radius: 6px; background: #fff; display: block; margin-bottom: 1rem; }
 .help { border-left: 3px solid var(--tussock); padding: .1rem 0 .1rem 1rem; margin-top: 1.8rem; font-size: 1rem; }
 .help a { font-weight: 600; }
 

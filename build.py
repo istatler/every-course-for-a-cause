@@ -18,10 +18,38 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://everycourseforacause.com/"
 BRAND = "Every Course for a Cause"
-INSTAGRAM = "https://www.instagram.com/everycourseforacause/"
-INSTAGRAM_DM = "https://ig.me/m/everycourseforacause"
-YOUTUBE = "https://www.youtube.com/@everygolfcourse"
-BETTERMAN = "https://www.betterman.org.nz/"
+# Everything that changes with the chapter (place, dates, charity, fundraiser, socials) is in one file.
+CHAPTER = json.loads((ROOT / "data" / "chapter.json").read_text(encoding="utf-8"))
+INSTAGRAM = CHAPTER["social"]["instagram"]
+INSTAGRAM_DM = CHAPTER["social"]["instagram_dm"]
+YOUTUBE = CHAPTER["social"]["youtube"]
+CHARITY = CHAPTER["charity"]["name"]
+BETTERMAN = CHAPTER["charity"]["url"]
+MATCH_RULE = ('Beat me and I donate {amount} to {charity}. If I beat you, you can give whatever you’re comfortable with. There’s no obligation.'
+              .format(amount=CHAPTER["match"]["amount"], charity=CHARITY))
+
+
+def fundraiser_html():
+    """The giving panel: the live Givealittle widget if there is one, a total and bar if not, a holding note until then."""
+    f = CHAPTER["fundraiser"]
+    out = []
+    if f.get("raised") is not None and f.get("goal"):
+        pct = max(0, min(100, round(100 * f["raised"] / f["goal"])))
+        asof = f' <span class="fine">as of {f["as_of"]}</span>' if f.get("as_of") else ""
+        out.append(f'<p class="raised"><b>${f["raised"]:,.0f}</b> raised of ${f["goal"]:,.0f}{asof}</p>'
+                   f'<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}" '
+                   f'aria-label="Fundraising progress"><span style="width:{pct}%"></span></div>')
+    if f.get("widget"):
+        out.append(f'<iframe class="give-widget" src="{html.escape(f["widget"])}" title="{CHARITY} fundraiser on Givealittle" loading="lazy"></iframe>')
+    if f.get("page"):
+        out.append(f'<p><a class="btn btn-flag" href="{html.escape(f["page"])}" rel="noopener">Donate on Givealittle</a></p>'
+                   f'<p class="fine">Donations go straight to {CHARITY} through Givealittle.</p>')
+    else:
+        out.append(f'<p class="raised"><b>Fundraiser opening soon</b></p>'
+                   f'<div class="meter" aria-hidden="true"><span style="width:0"></span></div>'
+                   f'<p>The Givealittle page, with a live total, goes here as soon as it’s set up. Until then you can give to {CHARITY} directly.</p>'
+                   f'<p><a class="btn btn-light" href="{BETTERMAN}" rel="noopener">Give at {BETTERMAN.split("//")[-1].replace("www.", "").strip("/")}</a></p>')
+    return "".join(out)
 
 # Each district: what people actually call the area (for titles and headings),
 # a one-liner for the home page, and two hand-written paragraphs for its own page.
@@ -139,12 +167,11 @@ FAQ = [
      "is missing, tell me and I’ll add it."),
     ("When does the trip start?",
      "January 2027. The aim is to have every South Island club played by the end of June 2027."),
-    ("What is a charity match?",
-     "A round against a local golfer at their home club. The plan is that I donate $100 to BetterMan "
-     "for each one, in the winner’s name."),
+    ("How do the matches work?",
+     "A round against a local golfer at their home club. " + MATCH_RULE),
     ("Can I donate as well?",
-     "Not through this site yet. A fundraising page and a live total will be added once they’re "
-     "confirmed with BetterMan. Until then you can give to BetterMan directly at "
+     "Yes please. The Givealittle page and a live total go in the cause section at the top of this "
+     "site as soon as the page is set up. Until then you can give to BetterMan directly at "
      f'<a href="{BETTERMAN}" rel="noopener">betterman.org.nz</a>.'),
     ("How do I get a match?",
      'Fill in the <a href="#match">match card</a> and send me the message on Instagram, or message '
@@ -419,6 +446,9 @@ def main():
     common = dict(
         total=total, played=played, nine=nine, eighteen=eighteen, year=today.year,
         instagram=INSTAGRAM, instagram_dm=INSTAGRAM_DM, youtube=YOUTUBE, betterman=BETTERMAN,
+        charity=CHARITY, charity_about=CHAPTER["charity"]["about"], chapter=CHAPTER["chapter"],
+        place=CHAPTER["place"], starts=CHAPTER["starts"], helpline=CHAPTER["helpline"],
+        match_rule=MATCH_RULE, fundraiser=fundraiser_html(),
         site=SITE, districts_n=len(DISTRICTS), kiwi=kiwi_row(4.5),
     )
     pages = [SITE]
@@ -662,8 +692,7 @@ def main():
                          f'the South Island to raise money for <a href="{BETTERMAN}" rel="noopener">BetterMan</a> and '
                          f'men’s mental health. I haven’t played {esc(short(c))} yet. After the round, the story, '
                          f'the score, the Kiwi rating and the film go on this page.</p>'
-                         f'<p>If this is your home club, I’d like a match. For each charity match against a local, '
-                         f'I plan to donate $100 to BetterMan in the winner’s name.</p>'
+                         f'<p>If this is your home club, I’d like a match. {MATCH_RULE}</p>'
                          f'<p class="actions"><a class="btn btn-flag" href="../../#match={c["id"]}">Play me here</a>'
                          f'<a class="btn" href="{directions(c)}" rel="noopener">Directions</a>'
                          f'<a class="btn" href="../../#club={c["id"]}">See it on the course map</a></p>')

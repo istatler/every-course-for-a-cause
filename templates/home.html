@@ -1,12 +1,11 @@
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="label">New Zealand’s South Island · from January 2027</p>
+    <p class="label">{{chapter}} · {{place}} · from {{starts}}</p>
     <h1>Every course <em>for a cause.</em></h1>
-    <p class="lead">I’m Cody Nelson. I’m living in a campervan and playing all {{total}} golf clubs on the South Island to raise money for men’s mental health.</p>
-    <p class="hero-how">At each club I play a match against a local. Every match puts $100 to <a href="{{betterman}}" rel="noopener">BetterMan</a> in the winner’s name.</p>
+    <p class="lead">I’m Cody Nelson. I’m living in a campervan and playing all {{total}} golf clubs on the South Island to raise money for men’s mental health with <a href="{{betterman}}" rel="noopener">{{charity}}</a>.</p>
     <p class="actions">
-      <a class="btn btn-flag" href="#match">Play me at your club</a>
-      <a class="btn" href="#cause">How it works</a>
+      <a class="btn btn-flag" href="#cause">Support {{charity}}</a>
+      <a class="btn" href="#map">Follow the journey</a>
     </p>
   </div>
   <figure class="hero-map">
@@ -14,90 +13,30 @@
   </figure>
 </section>
 
-<div class="road wrap" aria-hidden="true">
-  <svg class="van" viewBox="0 0 126 60"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M27 50H8V23q0-5 5-5h64q4 0 6.5 3L95 34l15 3.5q8 1.8 8 9V50h-9"/><path d="M45 50h46"/><circle cx="36" cy="50" r="8"/><circle cx="100" cy="50" r="8"/><path d="M19 18l4-8h38l4 8"/><path d="M16 25h19v10H16zM41 25h19v10H41zM68 25h10l8.5 10H68z"/><path d="M64 22v27M12 18V4"/></g><path d="M13.2 4.5 23 8l-9.8 3.5z" fill="#d63d1e"/><circle cx="36" cy="50" r="2.5" fill="currentColor"/><circle cx="100" cy="50" r="2.5" fill="currentColor"/></svg>
-  <span class="road-sign">On the road from January 2027</span>
-</div>
-
-<section class="card-strip" aria-labelledby="card-title">
-  <div class="wrap">
-    <h2 id="card-title" class="label">{{card_title}}</h2>
-    <table class="scorecard" role="table" style="--rows:{{card_rows}}">
-      <thead role="rowgroup"><tr role="row">{{card_head}}</tr></thead>
-      <tbody role="rowgroup">{{scorecard}}</tbody>
-    </table>
-  </div>
-</section>
-
 <section id="cause" class="board">
   <div class="wrap split">
     <div>
       <p class="label">The cause</p>
-      <h2>$100 a match, in the winner’s name.</h2>
-      <p>A round of golf is four hours of walking beside someone, and it’s one of the easier places for men to actually talk. So this trip is raising money for men’s mental health.</p>
-      <p>Here’s the plan. For each charity match against a local golfer, I donate $100 to BetterMan in the winner’s name. Beat me and the donation carries your name. Lose and it carries mine.</p>
-      <p>I’m not a licensed professional. But if you’d like a yarn during the round, or just someone to chat to, I’m up for that. And if you’d rather just play, that’s fine too.</p>
-      <p class="help">Need to talk to someone now? In New Zealand you can free call or text <a href="tel:1737">1737</a> at any time to reach a trained counsellor.</p>
+      <h2>Raising money for men’s mental health.</h2>
+      <p>A round of golf is four hours of walking beside someone, and it’s one of the easier places for men to actually talk. That’s why this trip is for {{charity}}.</p>
+      <p>{{charity_about}}</p>
+      <p>I’m not a licensed professional. But if you’d like a yarn during a round, or just someone to chat to, I’m up for that.</p>
+      <p class="help">{{helpline}}</p>
     </div>
     <aside class="partner">
-      <p class="label">Chapter one charity partner</p>
-      <h3>BetterMan</h3>
-      <p>BetterMan is a New Zealand charity working on men’s wellbeing and mental health, started in 2023 by Ged Robinson, Todd Astle and Ryan Astle. Their motto is “Betterment. Yarns. Competition.” That isn’t a bad description of a round of golf.</p>
-      <p><a class="btn btn-light" href="{{betterman}}" rel="noopener">Visit betterman.org.nz</a></p>
-      <p class="fine">The fundraising page and a live total will be added here once they’re confirmed with BetterMan. Donations will go directly to the charity.</p>
+      <p class="label">{{chapter}} charity partner</p>
+      <h3>{{charity}}</h3>
+      {{fundraiser}}
     </aside>
-  </div>
-</section>
-
-<section id="match" class="match wrap">
-  <div class="match-grid">
-    <div class="match-intro">
-      <p class="label">Get a game</p>
-      <h2>Fancy a match?</h2>
-      <p>If you play at any of the {{total}} clubs, I’d like a game at your place. A charity match is a round against a local golfer at their home club.</p>
-      <p>Fill in the card, copy the message and send it to me on Instagram.</p>
-    </div>
-    <form class="match-card" id="match-card" aria-label="Match request card">
-      <p class="match-card-head"><span>Match card</span><span>Every Course for a Cause</span></p>
-      <div class="field">
-        <label for="m-club"><b>1</b> Home club</label>
-        <input id="m-club" name="club" list="club-names" autocomplete="off" placeholder="Start typing your club">
-        <datalist id="club-names"></datalist>
-      </div>
-      <div class="field">
-        <label for="m-hcp"><b>2</b> Handicap</label>
-        <input id="m-hcp" name="handicap" inputmode="decimal" autocomplete="off" placeholder="e.g. 14">
-      </div>
-      <div class="field">
-        <label for="m-when"><b>3</b> When you’re free</label>
-        <input id="m-when" name="when" autocomplete="off" placeholder="e.g. weekends in March 2027">
-      </div>
-      <p class="match-preview" id="m-preview">Hi Cody, I’d like a match for Every Course for a Cause.</p>
-      <p class="actions">
-        <button class="btn btn-flag" type="submit" id="m-copy">Copy message</button>
-        <a class="btn" href="{{instagram_dm}}" target="_blank" rel="noopener">Open Instagram messages</a>
-      </p>
-      <p class="fine" id="m-status" role="status">Nothing is sent from this page. The card only writes the message for you.</p>
-    </form>
-  </div>
-  <div class="also">
-    <div>
-      <h3>Run a golf club?</h3>
-      <p>If I’m coming to your course and you’d like to line up a member to play me, or you just want to know when I’ll be there, <a href="{{instagram_dm}}" rel="noopener">message me on Instagram</a>. After the round your club’s page on this site gets the story, the score and the video.</p>
-    </div>
-    <div>
-      <h3>Want to back the trip?</h3>
-      <p>I’m looking for sponsors and supporters. If you’d like to back the trip, or add to what goes to BetterMan, <a href="{{instagram_dm}}" rel="noopener">message me on Instagram</a> and tell me what you have in mind.</p>
-    </div>
   </div>
 </section>
 
 <section id="map" class="explorer">
   <div class="wrap">
     <header class="section-head">
-      <p class="label">The course map</p>
+      <p class="label">The journey</p>
       <h2>All {{total}} South Island golf clubs on one map</h2>
-      <p>This is every club with its own course in Golf New Zealand’s five South Island districts, from {{north}} in {{north_town}} to {{south}} on {{south_town}}. A hollow pin is still to play and a filled pin is done.</p>
+      <p>From {{north}} in {{north_town}} to {{south}} on {{south_town}}. Pick a club to zoom in on its course. A hollow pin is still to play and a filled pin is done.</p>
     </header>
     <div class="explorer-grid">
       <div class="panel">
@@ -125,17 +64,8 @@
         <article class="club-card" id="club-card" hidden aria-live="polite"></article>
       </div>
     </div>
-    <p class="fine">Pin positions come from OpenStreetMap and a few are approximate, so check with the club before you drive anywhere. Spot a mistake or a missing club? <a href="{{instagram_dm}}" rel="noopener">Tell me on Instagram</a>.</p>
+    <p class="fine">Pin positions come from OpenStreetMap and a few are approximate, so check with the club before you drive anywhere. Spot a mistake? <a href="{{instagram_dm}}" rel="noopener">Tell me on Instagram</a>.</p>
   </div>
-</section>
-
-<section id="districts" class="districts wrap">
-  <header class="section-head">
-    <p class="label">{{districts_n}} districts · {{total}} clubs</p>
-    <h2>South Island golf courses by district</h2>
-    <p>Golf New Zealand groups the South Island’s clubs into five districts. Each one has a page here listing its golf courses by area, and every club has a page of its own.</p>
-  </header>
-  <ol class="district-rows">{{district_rows}}</ol>
 </section>
 
 <section id="about" class="about">
@@ -150,17 +80,59 @@
       </div>
       <div id="films">
         <dt>The films</dt>
-        <dd>I’m filming the trip. Most courses get a short film of a minute or so. The matches and the stranger courses get a longer one, with the campervan, the locals I play with and the moments between the fairways. Films start when the golf does. <span class="links"><a href="{{youtube}}" rel="noopener">Subscribe on YouTube</a> <a href="{{instagram}}" rel="noopener">Follow on Instagram</a></span></dd>
+        <dd>I’m filming the trip. Most courses get a short film of a minute or so. The stranger courses and the best stories get a longer one, with the campervan, the people I meet and the moments between the fairways. <span class="links"><a href="{{youtube}}" rel="noopener">Subscribe on YouTube</a> <a href="{{instagram}}" rel="noopener">Follow on Instagram</a></span></dd>
       </div>
       <div>
         <dt>The Kiwi rating {{kiwi}}</dt>
-        <dd>Each course gets up to five kiwis once I’ve played it, half kiwis allowed, and the rating shows on the club’s page. I’m not rating perfection. I’m rating the experience: how much fun it was, the character of the place, the surroundings, the people, and what I’ll remember. Green speeds, price and prestige don’t come into it, so a nine-hole country course can score five.</dd>
+        <dd>Each course gets up to five kiwis once I’ve played it. I’m not rating perfection. I’m rating the experience: how much fun it was, the character of the place, the people, and what I’ll remember. A nine-hole country course can score five.</dd>
       </div>
       <div>
-        <dt>After the South Island</dt>
-        <dd>The North Island is chapter two. Its course list and dates will go up here when they’re set. After that, the rest of the world.</dd>
+        <dt>What comes next</dt>
+        <dd>The South Island is chapter one. The North Island is next, then other countries, each with its own charity.</dd>
       </div>
     </dl>
+  </div>
+</section>
+
+<section id="districts" class="districts wrap">
+  <header class="section-head">
+    <p class="label">{{districts_n}} districts · {{total}} clubs</p>
+    <h2>South Island golf courses by district</h2>
+  </header>
+  <ol class="district-rows">{{district_rows}}</ol>
+</section>
+
+<section id="match" class="match wrap">
+  <div class="match-grid">
+    <div class="match-intro">
+      <p class="label">Get a game</p>
+      <h2>Fancy a match?</h2>
+      <p>If you play at one of these clubs, I’d like a game at your place.</p>
+      <p>{{match_rule}}</p>
+      <p>Fill in the card, copy the message and send it to me on Instagram. Clubs and sponsors can <a href="{{instagram_dm}}" rel="noopener">message me there</a> too.</p>
+    </div>
+    <form class="match-card" id="match-card" aria-label="Match request card">
+      <p class="match-card-head"><span>Match card</span><span>Every Course for a Cause</span></p>
+      <div class="field">
+        <label for="m-club"><b>1</b> Home club</label>
+        <input id="m-club" name="club" list="club-names" autocomplete="off" placeholder="Start typing your club">
+        <datalist id="club-names"></datalist>
+      </div>
+      <div class="field">
+        <label for="m-hcp"><b>2</b> Handicap</label>
+        <input id="m-hcp" name="handicap" inputmode="decimal" autocomplete="off" placeholder="e.g. 14">
+      </div>
+      <div class="field">
+        <label for="m-when"><b>3</b> When you’re free</label>
+        <input id="m-when" name="when" autocomplete="off" placeholder="e.g. weekends in March 2027">
+      </div>
+      <p class="match-preview" id="m-preview">Hi Cody, I’d like a match for Every Course for a Cause.</p>
+      <p class="actions">
+        <button class="btn btn-flag" type="submit" id="m-copy">Copy message</button>
+        <a class="btn" href="{{instagram_dm}}" target="_blank" rel="noopener">Open Instagram messages</a>
+      </p>
+      <p class="fine" id="m-status" role="status">Nothing is sent from this page. The card only writes the message for you.</p>
+    </form>
   </div>
 </section>
 
@@ -173,10 +145,10 @@
   <div class="wrap">
     <div>
       <h2>See you out there.</h2>
-      <p>The first round is in January 2027. Put your club on the match card now, or follow the trip and watch for when I’m near you.</p>
+      <p>The first round is in {{starts}}. Follow the trip, and give to {{charity}} if you can.</p>
     </div>
     <p class="actions">
-      <a class="btn btn-flag" href="#match">Fill in the match card</a>
+      <a class="btn btn-flag" href="#cause">Support {{charity}}</a>
       <a class="btn btn-light" href="{{instagram}}" rel="noopener">Instagram</a>
       <a class="btn btn-light" href="{{youtube}}" rel="noopener">YouTube</a>
     </p>
