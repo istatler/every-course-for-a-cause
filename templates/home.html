@@ -1,23 +1,22 @@
-<section class="hero wrap">
-  <div class="hero-copy">
+<section class="hero2">
+  <div class="hero2-box">
     <p class="label">{{chapter}} · {{place}} · from {{starts}}</p>
     <h1>Every course <em>for a cause.</em></h1>
-    <p class="lead">I’m Cody Nelson. I’m living in a campervan and playing all {{total}} golf clubs on the South Island to raise money for men’s mental health with <a href="{{betterman}}" rel="noopener">{{charity}}</a>.</p>
+    <p class="hero2-three">{{total}} courses. One campervan. One cause.</p>
+    <p class="lead">I’m Cody Nelson. I’m playing every golf club on the South Island to raise money for men’s mental health with <a href="{{betterman}}" rel="noopener">{{charity}}</a>.</p>
     <p class="actions">
-      <a class="btn btn-flag" href="#cause">Support {{charity}}</a>
-      <a class="btn" href="#map">Follow the journey</a>
+      <a class="btn btn-amber" href="#cause">Support {{charity}}</a>
+      <a class="btn btn-ghost" href="#map">Follow the journey</a>
     </p>
   </div>
-  <aside class="board tracker" aria-label="Fundraising total">
-    <p class="label">Raised for {{charity}}</p>
-    {{fundraiser}}
-    <div class="played">
-      <p class="label">Courses played</p>
-      <p class="raised"><b>{{played_n}} of {{total}}</b></p>
-      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="{{total}}" aria-valuenow="{{played_n}}" aria-label="Courses played"><span style="width:{{played_pct}}%"></span></div>
-    </div>
-  </aside>
 </section>
+<div class="hero2-strip">
+  <ul>
+    <li><span>Raised for {{charity}}</span><b>{{raised_short}}</b></li>
+    <li><span>Courses played</span><b>{{played_n}} of {{total}}</b></li>
+    <li><span>First tee</span><b>{{starts}}</b></li>
+  </ul>
+</div>
 
 <section id="cause" class="board">
   <div class="wrap split">
@@ -32,7 +31,10 @@
       <p class="label">{{chapter}} charity partner</p>
       <h3>{{charity}}</h3>
       <p>{{charity_about}}</p>
-      <p><a class="btn btn-light" href="{{betterman}}" rel="noopener">Visit {{charity}}</a></p>
+      <div class="giving">
+        <p class="label">Raised for {{charity}}</p>
+        {{fundraiser}}
+      </div>
     </aside>
   </div>
 </section>

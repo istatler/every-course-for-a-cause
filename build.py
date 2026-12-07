@@ -54,6 +54,13 @@ def fundraiser_html():
                    f'<p><a class="btn btn-light" href="{BETTERMAN}" rel="noopener">Give at {BETTERMAN.split("//")[-1].replace("www.", "").strip("/")}</a></p>')
     return "".join(out)
 
+def raised_short():
+    """The few words that sit in the band under the hero."""
+    f = CHAPTER["fundraiser"]
+    if f.get("raised") is not None:
+        return f'${f["raised"]:,.0f}'
+    return "Live on Givealittle" if f.get("page") or f.get("widget") else "Opening soon"
+
 # Each district: what people actually call the area (for titles and headings),
 # a one-liner for the home page, and two hand-written paragraphs for its own page.
 # {a[...]} / {A[...]} are club counts for an area, in words; {n9}/{N9} nine-hole clubs.
@@ -554,7 +561,7 @@ def main():
         "home.html", **common,
         island=island_svg(clubs, cls="island sat", photo="assets/img/south-island.jpg", label=f"Satellite view of New Zealand’s South Island with a dot for each of the {total} "
                                        f"golf clubs. {played} played so far."),
-        scorecard="".join(card), tally=tally, played_n=played, played_pct=round(100 * played / total, 1),
+        scorecard="".join(card), tally=tally, played_n=played, raised_short=raised_short(), played_pct=round(100 * played / total, 1),
         card_head="".join(f'<th scope="col" role="columnheader">{h}</th>' for h in heads),
         card_rows=len(heads), card_title="The card so far" if started else "The card",
         club_items="".join(club_items),
