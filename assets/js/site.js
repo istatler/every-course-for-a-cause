@@ -20,6 +20,24 @@
     });
   }
 
+  // sections ease in as they come up the page; nothing is hidden unless this runs
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        seen.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.section-head, .board .split > *, .board.member .wrap > *, .statement, .signoff, .ledger > div, ' +
+       '.district-rows > li, .match-grid > *, .questions > h2, .district-table > *, .club-page .split > *').forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
+      seen.observe(el);
+    });
+  }
+
   // the skip link moves focus as well as the view (and still works on the 404 page, which sets a base URL)
   var skip = $('.skip');
   var main = $('#main');
