@@ -306,7 +306,7 @@ def frame(clubs, pad=0.16, min_w=120, aspect=MAP_W / MAP_H):
 
 
 def island_svg(clubs, cls="island", label="", view=None, show=None, dim=None, on=None, href=None,
-               px=450, dot=3.4, titles=True, places=False):
+               px=450, dot=3.4, titles=True, places=False, photo=None):
     """The dot map.
 
     view   viewBox to crop to (default: the whole island)
@@ -316,6 +316,7 @@ def island_svg(clubs, cls="island", label="", view=None, show=None, dim=None, on
     href   function club -> link, to make each dot a real link
     px     roughly how wide the map is drawn on screen, so dots come out the same size
     places name the main towns that fall inside the view
+    photo  path to the satellite picture, to fill the land with it
     """
     vx, vy, vw, vh = view or (0, 0, MAP_W, MAP_H)
     r = round(dot * vw / px, 2)
@@ -349,7 +350,10 @@ def island_svg(clubs, cls="island", label="", view=None, show=None, dim=None, on
     role = "group" if href else "img"   # a map of links is a group of links, not one picture
     return (
         f'<svg class="{cls}{crop}" viewBox="{vx:g} {vy:g} {vw:g} {vh:g}" role="{role}" aria-label="{esc(label)}">'
-        f'<path class="land" d="{COAST}"/>{"".join(out)}</svg>'
+        + (f'<clipPath id="shore"><path d="{COAST}"/></clipPath>'
+           f'<image href="{photo}" width="{MAP_W:g}" height="{MAP_H:g}" preserveAspectRatio="none" clip-path="url(#shore)"/>'
+           if photo else "")
+        + f'<path class="land" d="{COAST}"/>{"".join(out)}</svg>'
     )
 
 
@@ -516,7 +520,7 @@ def main():
     south = min(clubs, key=lambda c: c["lat"])
     home = render(
         "home.html", **common,
-        island=island_svg(clubs, label=f"Map of New Zealand’s South Island with a dot for each of the {total} "
+        island=island_svg(clubs, cls="island sat", photo="assets/img/south-island.jpg", label=f"Satellite view of New Zealand’s South Island with a dot for each of the {total} "
                                        f"golf clubs. {played} played so far."),
         scorecard="".join(card), tally=tally,
         card_head="".join(f'<th scope="col" role="columnheader">{h}</th>' for h in heads),
