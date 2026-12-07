@@ -289,7 +289,7 @@
   });
 
   // the dot map in the hero jumps to the same club on the real map
-  heroMap.addEventListener('click', function (e) {
+  if (heroMap) heroMap.addEventListener('click', function (e) {
     var id = e.target.dataset && e.target.dataset.id;
     if (!id) return;
     wanted = id;
