@@ -3,13 +3,11 @@
   "place": "New Zealand’s South Island",
   "starts": "January 2027",
   "ends": "June 2027",
-
   "charity": {
     "name": "BetterMan",
     "url": "https://www.betterman.org.nz/",
     "about": "BetterMan is a New Zealand charity working on men’s wellbeing and mental health, started in 2023 by Ged Robinson, Todd Astle and Ryan Astle. Their motto is “Betterment. Yarns. Competition.” That isn’t a bad description of a round of golf."
   },
-
   "fundraiser": {
     "page": null,
     "widget": null,
@@ -17,13 +15,10 @@
     "raised": null,
     "as_of": null
   },
-
   "match": {
     "amount": "$100"
   },
-
   "helpline": "Need to talk to someone now? In New Zealand you can free call or text <a href=\"tel:1737\">1737</a> at any time to reach a trained counsellor.",
-
   "social": {
     "instagram": "https://www.instagram.com/everycourseforacause/",
     "instagram_dm": "https://ig.me/m/everycourseforacause",
