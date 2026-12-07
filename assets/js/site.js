@@ -202,7 +202,7 @@
     if (c.p) {
       line = 'Played ' + niceDate(c.p);
       if (c.s) line += ' · shot ' + c.s;
-      line += c.k ? ' · Kiwi rating ' + c.k : ' · rating to come';
+      line += c.k ? ' · ' + c.k + ' kiwis out of 5' : ' · rating to come';
     }
     status.appendChild(document.createTextNode(line));
 

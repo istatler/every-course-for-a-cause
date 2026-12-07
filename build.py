@@ -18,8 +18,8 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://everycourseforacause.com/"
 BRAND = "Every Course for a Cause"
-INSTAGRAM = "https://www.instagram.com/every.golf.course/"
-INSTAGRAM_DM = "https://ig.me/m/every.golf.course"
+INSTAGRAM = "https://www.instagram.com/everycourseforacause/"
+INSTAGRAM_DM = "https://ig.me/m/everycourseforacause"
 YOUTUBE = "https://www.youtube.com/@everygolfcourse"
 BETTERMAN = "https://www.betterman.org.nz/"
 
@@ -149,9 +149,9 @@ FAQ = [
      f'<a href="{BETTERMAN}" rel="noopener">betterman.org.nz</a>.'),
     ("How do I get a match?",
      'Fill in the <a href="#match">match card</a> and send me the message on Instagram, or message '
-     "@every.golf.course with your home club, your handicap and when you’re free."),
+     "@everycourseforacause with your home club, your handicap and when you’re free."),
     ("When will you be at my club?",
-     f'Follow <a href="{INSTAGRAM}" rel="noopener">@every.golf.course</a> on Instagram for where I’m heading '
+     f'Follow <a href="{INSTAGRAM}" rel="noopener">@everycourseforacause</a> on Instagram for where I’m heading '
      "next. Each club on the map changes to played after the round."),
     ("Where can I get help if I’m struggling?",
      'In New Zealand you can free call or text <a href="tel:1737">1737</a> at any time to talk with a '
@@ -635,7 +635,7 @@ def main():
                 facts.append(("Played", nice_date(c["played"])))
                 if c["score"]:
                     facts.append(("Score", c["score"]))
-                rating = (KIWI * int(c["kiwis"]) + f'<span class="sr">{c["kiwis"]}</span>') if c["kiwis"] else "To come"
+                rating = (KIWI * int(c["kiwis"]) + f' {c["kiwis"]:g} out of 5') if c["kiwis"] else "To come"
                 facts.append(("Kiwi rating", f'<span class="kiwis">{rating}</span>'))
                 story = (f'<h2>Played {nice_date(c["played"])}</h2><p class="fine">One of the {total} South Island '
                          f'golf clubs I’m playing in 2027 to raise money for <a href="{BETTERMAN}" rel="noopener">'
