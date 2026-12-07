@@ -265,7 +265,7 @@
     if (markers[selected]) {
       markers[selected].setStyle(markerStyle(c, true)).bringToFront();
       // zoom right in, so the satellite view shows the course itself
-      map.setView(c.ll, Math.max(map.getZoom(), 15), { animate: true });
+      map.flyTo(c.ll, Math.max(map.getZoom(), 17), { animate: true, duration: 1.2 });
     }
     showCard(c);
   }
@@ -356,7 +356,12 @@
       map.dragging.enable();
       if (hint) { hint.remove(); hint = null; }
     });
-    box.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+    // Rest the pointer on the map and the scroll wheel zooms it; passing over it while scrolling the page doesn't.
+    var dwell = null;
+    box.addEventListener('mouseenter', function () {
+      dwell = setTimeout(function () { map.scrollWheelZoom.enable(); }, 350);
+    });
+    box.addEventListener('mouseleave', function () { clearTimeout(dwell); map.scrollWheelZoom.disable(); });
 
     clubs.forEach(function (c) {
       var m = L.circleMarker(c.ll, markerStyle(c, false));
