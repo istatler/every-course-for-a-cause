@@ -8,9 +8,10 @@
       <a class="btn" href="#map">Follow the journey</a>
     </p>
   </div>
-  <figure class="hero-map">
-    {{island}}
-  </figure>
+  <aside class="board tracker" aria-label="Fundraising total">
+    <p class="label">Raised for {{charity}}</p>
+    {{fundraiser}}
+  </aside>
 </section>
 
 <section id="cause" class="board">
@@ -19,14 +20,14 @@
       <p class="label">The cause</p>
       <h2>Raising money for men’s mental health.</h2>
       <p>A round of golf is four hours of walking beside someone, and it’s one of the easier places for men to actually talk. That’s why this trip is for {{charity}}.</p>
-      <p>{{charity_about}}</p>
       <p>I’m not a licensed professional. But if you’d like a yarn during a round, or just someone to chat to, I’m up for that.</p>
       <p class="help">{{helpline}}</p>
     </div>
     <aside class="partner">
       <p class="label">{{chapter}} charity partner</p>
       <h3>{{charity}}</h3>
-      {{fundraiser}}
+      <p>{{charity_about}}</p>
+      <p><a class="btn btn-light" href="{{betterman}}" rel="noopener">Visit {{charity}}</a></p>
     </aside>
   </div>
 </section>
