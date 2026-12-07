@@ -74,3 +74,16 @@ Its `fundraiser` block drives the giving panel near the top of the home page:
 - `raised`, `goal`, `as_of`: optional numbers for the site's own progress bar.
 
 Run `python build.py` after changing it.
+
+## Trip desk (`/admin/`)
+
+A sign-in page for updating the site from a phone: mark a course as played, add the score, Kiwi rating,
+film link and story, and keep the fundraising numbers current.
+
+- It edits `data/clubs.json` and `data/chapter.json` in this repository. Each save is one commit.
+- `.github/workflows/rebuild.yml` then runs `build.py` and commits the rebuilt pages, so the live site
+  follows a minute or two later.
+- The access key is a GitHub fine-grained personal access token limited to this repository, with
+  "Contents: read and write". It is stored only in the browser of the person who signs in.
+- `admin/config.js` names the repository and branch.
+- Run locally (`python -m http.server`), the key `demo` opens the desk in practice mode: nothing is saved.

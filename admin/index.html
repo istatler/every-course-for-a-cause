@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trip desk | Every Course for a Cause</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="desk">
+
+<header class="desk-top">
+  <a class="wordmark" href="../"><span>Every Course <i>for a Cause</i></span></a>
+  <span class="desk-name">Trip desk</span>
+  <button class="btn" id="signout" type="button" hidden>Sign out</button>
+</header>
+
+<main class="desk-main">
+
+  <!-- sign in -->
+  <form id="signin" class="desk-card" hidden>
+    <h1>Sign in</h1>
+    <p>This page updates the website: mark a course as played, add the score, the Kiwi rating, the film and the story, and keep the fundraising total current.</p>
+    <label for="key">Access key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+    <label class="check"><input id="remember" type="checkbox" checked> Stay signed in on this device</label>
+    <button class="btn btn-flag" type="submit">Sign in</button>
+    <p class="fine" id="signin-msg" role="status">The key is kept on this device only. Don’t tick the box on a shared computer.</p>
+  </form>
+
+  <!-- the desk -->
+  <section id="desk" hidden>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-tab="courses" class="on">Courses</button>
+      <button type="button" data-tab="fund">Fundraising</button>
+    </nav>
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <div id="tab-courses">
+      <p class="desk-tally"><b id="n-played">0</b> of <b id="n-total">0</b> played</p>
+      <div class="finder">
+        <input id="find" type="search" placeholder="Find a course or town" autocomplete="off" aria-label="Find a course">
+        <select id="show" aria-label="Show">
+          <option value="">All</option>
+          <option value="todo">Still to play</option>
+          <option value="done">Played</option>
+        </select>
+      </div>
+      <ol id="courses" class="course-list"></ol>
+    </div>
+
+    <form id="tab-fund" class="desk-card" hidden>
+      <h2>Fundraising</h2>
+      <label for="f-page">Givealittle page link</label>
+      <input id="f-page" type="url" placeholder="https://givealittle.co.nz/…">
+      <label for="f-widget">Givealittle embed link <span class="hint">from Share → Embed on the page; shows their live total</span></label>
+      <input id="f-widget" type="url" placeholder="https://givealittle.co.nz/widget/…">
+      <div class="pair">
+        <div><label for="f-raised">Raised so far ($)</label><input id="f-raised" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div><label for="f-goal">Goal ($)</label><input id="f-goal" type="number" min="0" step="1" inputmode="numeric"></div>
+      </div>
+      <p class="fine">Leave both numbers empty to show only Givealittle’s own total.</p>
+      <button class="btn btn-flag" type="submit">Save fundraising</button>
+    </form>
+  </section>
+
+  <!-- one course -->
+  <form id="editor" class="desk-card" hidden>
+    <button class="back" type="button" id="back">← All courses</button>
+    <h2 id="e-name"></h2>
+    <p class="fine" id="e-where"></p>
+
+    <label for="e-played">Date played <span class="hint">empty means not played yet</span></label>
+    <div class="pair">
+      <input id="e-played" type="date">
+      <button class="btn" type="button" id="e-today">Today</button>
+    </div>
+
+    <div class="pair">
+      <div><label for="e-score">Score</label><input id="e-score" inputmode="numeric" autocomplete="off" placeholder="e.g. 74"></div>
+      <div><label for="e-kiwis">Kiwi rating</label>
+        <select id="e-kiwis">
+          <option value="">Not rated</option>
+          <option>0.5</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option>
+          <option>3</option><option>3.5</option><option>4</option><option>4.5</option><option>5</option>
+        </select></div>
+    </div>
+
+    <label for="e-video">Film link</label>
+    <input id="e-video" type="url" placeholder="https://youtube.com/…">
+
+    <label for="e-note">The story <span class="hint">shows on the course’s page</span></label>
+    <textarea id="e-note" rows="6"></textarea>
+
+    <details>
+      <summary>Course details</summary>
+      <div class="pair">
+        <div><label for="e-holes">Holes</label><input id="e-holes" type="number" min="1" max="36" inputmode="numeric"></div>
+        <div><label for="e-site">Club website</label><input id="e-site" type="url"></div>
+      </div>
+    </details>
+
+    <button class="btn btn-flag" type="submit" id="e-save">Save course</button>
+    <a class="fine" id="e-view" target="_blank" rel="noopener">Open this course’s page</a>
+  </form>
+
+</main>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

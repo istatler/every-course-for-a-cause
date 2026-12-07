@@ -1,0 +1,36 @@
+# When the course list or the chapter settings change (for example from the trip desk),
+# rebuild the pages and commit them, so the live site catches up on its own.
+name: Rebuild site
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python build.py
+      - name: Commit the rebuilt pages
+        run: |
+          git config user.name "site-rebuild"
+          git config user.email "site-rebuild@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Rebuild pages"
+          git pull --rebase
+          git push

@@ -1,0 +1,39 @@
+.desk { background: var(--card); min-height: 100vh; }
+.desk-top { display: flex; align-items: center; gap: 1rem; padding: .8rem clamp(1rem, 4vw, 2rem); border-bottom: 1.5px solid var(--ink); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+.desk-top .wordmark { font-size: 1.05rem; }
+.desk-name { font: 600 .82rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--fairway); margin-right: auto; }
+.desk-top .btn { padding: .45rem .9rem; }
+.desk-main { max-width: 40rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 4rem; }
+
+.desk-card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px; padding: clamp(1.2rem, 4vw, 2rem); display: grid; gap: .5rem; }
+.desk-card h1, .desk-card h2 { font-size: 1.9rem; margin: 0 0 .2rem; }
+.desk label { font-weight: 600; margin-top: .7rem; display: block; }
+.desk .hint { font-weight: 400; color: var(--ink-soft); font-size: .92rem; }
+.desk input:not([type=checkbox]), .desk select, .desk textarea { width: 100%; font: inherit; padding: .7rem .8rem; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); min-height: 2.9rem; }
+.desk textarea { resize: vertical; line-height: 1.5; }
+.desk .check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
+.desk .btn-flag { margin-top: 1.1rem; justify-self: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: end; }
+.pair .btn { min-height: 2.9rem; }
+.desk details { margin-top: .9rem; }
+.desk summary { cursor: pointer; font-weight: 600; }
+
+.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.tabs button { font: 600 1rem var(--text); padding: .6rem 1rem; border: 1.5px solid var(--ink); border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; }
+.tabs button.on { background: var(--ink); color: var(--card); }
+.notice { border-left: 4px solid var(--fairway); background: var(--rough); padding: .8rem 1rem; border-radius: 0 4px 4px 0; margin: 0 0 1rem; }
+.notice.bad { border-color: var(--flag); }
+.desk-tally { font-family: var(--display); font-size: 1.3rem; margin: 0 0 .8rem; }
+.finder { display: grid; grid-template-columns: 1fr auto; gap: .6rem; margin-bottom: .8rem; }
+.finder select { width: auto; }
+
+.course-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.course-list button { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .8rem .2rem; display: grid; grid-template-columns: 1.2rem 1fr auto; gap: .6rem; align-items: center; cursor: pointer; }
+.course-list button:hover, .course-list button:focus-visible { background: var(--rough); }
+.course-list b { display: block; }
+.course-list small { color: var(--ink-soft); }
+.course-list .state { font-size: .9rem; color: var(--ink-soft); text-align: right; }
+.back { background: none; border: 0; font: 600 1rem var(--text); color: var(--fairway); cursor: pointer; padding: 0; justify-self: start; }
+#e-view { margin-top: .8rem; }
+
+.desk [hidden] { display: none !important; }
