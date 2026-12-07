@@ -37,8 +37,7 @@ DISTRICTS = [
               "Marlborough, reaches down the east coast as far as Kaikōura, then runs the length of the "
               "West Coast through Westport, Greymouth and Hokitika to Whataroa.",
          more="{A[Nelson and Tasman]} of the clubs sit around Nelson and Tasman Bay and {a[Marlborough]} are "
-              "in Marlborough, including one on the air force base at Woodbourne and Nopera Bay out in "
-              "Kenepuru Sound. The West Coast has {a[West Coast]}, strung along more than 300 kilometres of "
+              "in Marlborough, including Nopera Bay out in Kenepuru Sound. The West Coast has {a[West Coast]}, strung along more than 300 kilometres of "
               "road from Karamea down to Whataroa. Reefton is one of only two 12-hole courses on the card."),
     dict(slug="canterbury", name="Canterbury",
          title="Christchurch & Canterbury Golf Courses: All {n} Clubs",
@@ -261,7 +260,17 @@ def join_and(items):
 
 def directions(c):
     query = urllib.parse.quote_plus(f'{c["name"]}, {c["town"]}, New Zealand')
-    return "https://www.google.com/maps/search/?api=1&amp;query=" + query
+    place = f'&amp;query_place_id={c["place"]}' if c.get("place") else ""
+    return "https://www.google.com/maps/search/?api=1&amp;query=" + query + place
+
+
+def kiwi_row(n=0, root=""):
+    """Five kiwis: n of them filled, a half allowed."""
+    full, half = int(n), 1 if n % 1 else 0
+    kinds = ["full"] * full + ["half"] * half + ["empty"] * (5 - full - half)
+    imgs = "".join(f'<img src="{root}assets/img/kiwi-{k}.png" alt="" width="33" height="30" loading="lazy">' for k in kinds)
+    label = f"{n:g} out of 5 kiwis" if n else "Not yet rated"
+    return f'<span class="kiwis" role="img" aria-label="{label}">{imgs}</span>'
 
 
 def nice_date(iso):
@@ -406,14 +415,14 @@ def main():
     common = dict(
         total=total, played=played, nine=nine, eighteen=eighteen, year=today.year,
         instagram=INSTAGRAM, instagram_dm=INSTAGRAM_DM, youtube=YOUTUBE, betterman=BETTERMAN,
-        site=SITE, districts_n=len(DISTRICTS), kiwi=KIWI,
+        site=SITE, districts_n=len(DISTRICTS), kiwi=kiwi_row(4.5),
     )
     pages = [SITE]
 
     # the data the map script reads
     slim = [
         dict(id=c["id"], n=c["name"], t=c["town"], d=c["district"], h=c["holes"], u=c["url"],
-             ll=[c["lat"], c["lng"]], p=c["played"], s=c["score"], k=c["kiwis"], v=c["video"], note=c["note"])
+             ll=[c["lat"], c["lng"]], p=c["played"], s=c["score"], k=c["kiwis"], g=c["place"], v=c["video"], note=c["note"])
         for c in clubs_az
     ]
     write(ROOT / "assets" / "js" / "clubs.js",
@@ -635,8 +644,8 @@ def main():
                 facts.append(("Played", nice_date(c["played"])))
                 if c["score"]:
                     facts.append(("Score", c["score"]))
-                rating = (KIWI * int(c["kiwis"]) + f' {c["kiwis"]:g} out of 5') if c["kiwis"] else "To come"
-                facts.append(("Kiwi rating", f'<span class="kiwis">{rating}</span>'))
+                rating = (kiwi_row(c["kiwis"], "../../") + f' {c["kiwis"]:g} out of 5') if c["kiwis"] else "To come"
+                facts.append(("Kiwi rating", rating))
                 story = (f'<h2>Played {nice_date(c["played"])}</h2><p class="fine">One of the {total} South Island '
                          f'golf clubs I’m playing in 2027 to raise money for <a href="{BETTERMAN}" rel="noopener">'
                          f'BetterMan</a> and men’s mental health.</p>')
@@ -644,7 +653,7 @@ def main():
                 if c["video"]:
                     story += f'<p class="actions"><a class="btn btn-flag" href="{esc(c["video"])}" rel="noopener">Watch the round</a></p>'
             else:
-                facts.append(("Kiwi rating", f'<span class="kiwis">{KIWI}</span> Not yet rated'))
+                facts.append(("Kiwi rating", kiwi_row(0, "../../") + " Not yet rated"))
                 story = (f'<h2>Still to play</h2><p>I’m Cody Nelson, and in 2027 I’m playing every golf club on '
                          f'the South Island to raise money for <a href="{BETTERMAN}" rel="noopener">BetterMan</a> and '
                          f'men’s mental health. I haven’t played {esc(short(c))} yet. After the round, the story, '

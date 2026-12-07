@@ -14,7 +14,7 @@ Python 3, which is only needed to rebuild the pages.
    ```json
    "played": "2027-01-14",
    "score": 82,
-   "kiwis": 4,
+   "kiwis": 4.5,
    "video": "https://www.youtube.com/watch?v=...",
    "note": "Lost the match on the last. Great pie."
    ```

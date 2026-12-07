@@ -396,7 +396,9 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .facts > div:first-child { border-top: 0; }
 .facts dt { font-variant-caps: all-small-caps; letter-spacing: .06em; font-weight: 600; font-size: 1.02rem; color: var(--fairway); }
 .facts dd { overflow-wrap: anywhere; }
-.kiwis .kiwi { width: 1.7rem; margin: 0 .25rem 0 0; }
+.kiwis { display: inline-flex; gap: .2rem; vertical-align: -.35em; margin-right: .4rem; }
+.kiwis img { height: 1.5rem; width: auto; }
+dt .kiwis { margin: 0 0 0 .5rem; }
 .near { margin-top: 2.6rem; }
 .near h2 { font-size: 1.6rem; }
 .near-list { list-style: none; margin: 1.2rem 0 1rem; padding: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }

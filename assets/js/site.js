@@ -209,7 +209,7 @@
 
     var links = el('p', '', 'links');
     var dir = el('a', 'Directions', 'btn');
-    dir.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.n + ', ' + c.t + ', New Zealand');
+    dir.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.n + ', ' + c.t + ', New Zealand') + (c.g ? '&query_place_id=' + c.g : '');
     dir.rel = 'noopener';
     links.appendChild(dir);
     if (c.v) {
