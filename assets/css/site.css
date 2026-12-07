@@ -80,25 +80,21 @@ a:hover { color: var(--fairway); }
 p { margin: 0 0 1.1em; max-width: 62ch; }
 b, strong { font-weight: 600; }
 
-h1, h2, h3 { font-family: var(--display); margin: 0 0 .45em; text-wrap: balance; }
-h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4.9rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -.022em;
-}
-h1 em { display: block; font-weight: 500; color: var(--fairway); letter-spacing: -.015em; }
-h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; }
-h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+h1, h2, h3 { margin: 0 0 .5em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--text); font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+h1 { font-size: clamp(1.9rem, 4.4vw, 3.3rem); line-height: 1.1; }
+h1 em { display: block; font-style: normal; color: var(--fairway); }
+h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); line-height: 1.15; }
+h3 { font-size: 1.05rem; line-height: 1.3; }
 
 /* small-cap labels, like the headings on an honours board */
 .label {
-  font-family: var(--display);
-  font-variant-caps: all-small-caps;
-  font-weight: 600;
-  font-size: 1.08rem;
-  letter-spacing: .075em;
-  line-height: 1.3;
+  font-family: var(--text);
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: .76rem;
+  letter-spacing: .16em;
+  line-height: 1.5;
   color: var(--fairway);
   margin: 0 0 .9rem;
   max-width: none;
@@ -118,36 +114,39 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 /* ---------- buttons ---------- */
 .btn {
   display: inline-block;
-  padding: .82em 1.25em;
+  padding: .95rem 1.4rem;
   border: 2px solid var(--ink);
-  border-radius: 4px;
+  border-radius: 0;
   background: none;
-  font: 600 1rem/1.2 var(--text);
+  font: 800 .8rem/1.2 var(--text);
+  text-transform: uppercase;
+  letter-spacing: .14em;
   text-decoration: none;
   color: var(--ink);
   cursor: pointer;
   transition: background-color .15s, color .15s, border-color .15s;
 }
 .btn:hover { background: var(--ink); color: var(--card); }
-.btn-flag { background: var(--flag); border-color: var(--flag); color: #fff; }
-.btn-flag:hover { background: var(--flag-deep); border-color: var(--flag-deep); color: #fff; }
+.btn-flag { background: var(--tussock); border-color: var(--tussock); color: var(--ink); }
+.btn-flag:hover { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.board .btn-flag:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .btn-light { border-color: var(--card); color: var(--card); }
 .btn-light:hover { background: var(--card); color: var(--board); }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 0; max-width: none; }
 
 /* ---------- masthead ---------- */
-.masthead { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1.5px solid var(--ink); }
+.masthead { position: sticky; top: 0; z-index: 40; background: var(--board); color: var(--card); }
 .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.1rem; }
-.wordmark { display: flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 800; font-size: 1.14rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-.wordmark i { font-weight: 500; color: var(--fairway); }
+.wordmark { display: flex; align-items: center; gap: .5rem; font-family: var(--text); font-weight: 800; font-size: .92rem; text-transform: uppercase; letter-spacing: .12em; text-decoration: none; white-space: nowrap; color: #fff; }
+.wordmark i { font-style: normal; color: var(--tussock); }
 .wordmark svg { flex: none; }
-.wordmark:hover { color: var(--ink); }
-.masthead nav { display: flex; align-items: center; gap: clamp(.9rem, 1.7vw, 1.6rem); font-size: .98rem; font-weight: 600; }
+.wordmark:hover { color: #fff; }
+.masthead nav { display: flex; align-items: center; gap: clamp(.9rem, 1.7vw, 1.6rem); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
 .masthead nav a { text-decoration: none; padding: .6rem 0; border-bottom: 2px solid transparent; white-space: nowrap; }
-.masthead nav a:hover { border-bottom-color: var(--flag); color: var(--ink); }
-.masthead nav .nav-follow { background: var(--ink); color: var(--card); padding: .6rem .95rem; border-radius: 4px; border: 0; }
-.masthead nav .nav-follow:hover { background: var(--fairway); color: #fff; }
-.nav-toggle { display: none; font: 600 .95rem var(--text); background: none; border: 2px solid var(--ink); border-radius: 4px; padding: .55rem .9rem; color: var(--ink); cursor: pointer; }
+.masthead nav a:hover { border-bottom-color: var(--tussock); color: #fff; }
+.masthead nav .nav-follow { background: var(--tussock); color: var(--ink); padding: .7rem 1.05rem; border-radius: 0; border: 0; }
+.masthead nav .nav-follow:hover { background: #fff; color: var(--ink); }
+.nav-toggle { display: none; font: 800 .74rem var(--text); text-transform: uppercase; letter-spacing: .13em; background: none; border: 2px solid var(--card); border-radius: 0; padding: .6rem .9rem; color: var(--card); cursor: pointer; }
 
 /* ---------- hero ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: clamp(1rem, 4vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
@@ -155,7 +154,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 @media (min-width: 1001px) {
   .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
 }
-.tracker { border-radius: 8px; padding: clamp(1.5rem, 3vw, 2.4rem); max-width: 30rem; width: 100%; justify-self: end; }
+.tracker { border-radius: 0; padding: clamp(1.5rem, 3vw, 2.4rem); max-width: 30rem; width: 100%; justify-self: end; }
 .tracker .raised b { font-size: clamp(2rem, 4vw, 2.9rem); }
 .tracker > :last-child { margin-bottom: 0; }
 .played { border-top: 1px solid rgba(239, 242, 233, .25); margin-top: 1.4rem; padding-top: 1.2rem; }
@@ -167,7 +166,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .land { fill: var(--rough); stroke: var(--fairway); stroke-width: 1.3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; transition: transform .12s, fill .12s; }
 .dot[data-id] { cursor: pointer; }
-.island.sat { overflow: hidden; border-radius: 8px; }
+.island.sat { overflow: hidden; border-radius: 0; }
 .sat .dot { stroke-width: 1.2; }
 .sat image { filter: brightness(1.2) saturate(1.08); }
 .dot.done { fill: var(--fairway); stroke: var(--fairway); }
@@ -177,7 +176,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .island a { outline: 0; }
 .place { font-family: var(--text); font-weight: 600; fill: var(--ink-soft); letter-spacing: .01em; pointer-events: none; }
 /* a zoomed-in piece of the map sits in a frame, with the sea left as paper */
-.island.crop { overflow: hidden; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
+.island.crop { overflow: hidden; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; }
 .hero-map figcaption { position: absolute; right: 0; bottom: 3%; text-align: right; display: grid; justify-items: end; }
 .tally { font-family: var(--display); line-height: .85; display: flex; align-items: baseline; gap: .12em; }
 .tally b { font-weight: 900; font-size: clamp(4.5rem, 10vw, 8.5rem); letter-spacing: -.04em; font-stretch: 78%; font-variant-numeric: lining-nums; }
@@ -241,20 +240,20 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .board .label { color: var(--tussock); }
 .board a:hover { color: var(--tussock); }
 .board .fine { color: #bcc6d4; }
-.partner { border: 1.5px solid rgba(239, 242, 233, .35); border-radius: 6px; padding: clamp(1.4rem, 3vw, 2.2rem); background: rgba(255, 255, 255, .035); }
-.partner h3 { font-size: 2rem; font-weight: 800; }
+.partner { border: 1.5px solid rgba(239, 242, 233, .35); border-radius: 0; padding: clamp(1.4rem, 3vw, 2.2rem); background: rgba(255, 255, 255, .035); }
+.partner h3 { font-size: 1.5rem; }
 .partner .fine { margin-bottom: 0; }
 .raised { font-size: 1.05rem; margin-bottom: .6rem; }
 .raised b { font: 800 1.7rem/1.1 var(--display); display: block; }
 .meter { height: .8rem; border: 1.5px solid rgba(239, 242, 233, .6); border-radius: 99px; overflow: hidden; margin-bottom: 1.2rem; }
 .meter span { display: block; height: 100%; background: var(--tussock); }
-.give-widget { width: 100%; max-width: 300px; height: 500px; border: 0; border-radius: 6px; background: #fff; display: block; margin-bottom: 1rem; }
+.give-widget { width: 100%; max-width: 300px; height: 500px; border: 0; border-radius: 0; background: #fff; display: block; margin-bottom: 1rem; }
 .help { border-left: 3px solid var(--tussock); padding: .1rem 0 .1rem 1rem; margin-top: 1.8rem; font-size: 1rem; }
 .help a { font-weight: 600; }
 
 /* ---------- match card ---------- */
 .match-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.match-card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.match-card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; overflow: hidden; }
 .match-card-head { display: flex; justify-content: space-between; gap: 1rem; margin: 0; max-width: none; padding: .6rem 1.2rem; background: var(--ink); color: var(--card); font-family: var(--display); font-variant-caps: all-small-caps; letter-spacing: .07em; font-weight: 600; }
 .field { display: grid; grid-template-columns: 13rem 1fr; border-bottom: 1px solid var(--rule); }
 .field label { display: flex; align-items: center; gap: .7rem; padding: .7rem 1.2rem; font-weight: 600; border-right: 1px solid var(--rule); }
@@ -271,10 +270,10 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 /* ---------- map explorer ---------- */
 .explorer { background: var(--rough); }
 .explorer-grid { display: grid; grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-.panel { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; display: flex; flex-direction: column; height: min(44rem, 86vh); overflow: hidden; }
+.panel { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; display: flex; flex-direction: column; height: min(44rem, 86vh); overflow: hidden; }
 .filters { padding: 1.1rem 1.1rem .6rem; }
 .filters label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: .25rem; }
-.filters input, .filters select { width: 100%; font: 400 1rem var(--text); color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 4px; padding: .65rem .7rem; margin-bottom: .8rem; }
+.filters input, .filters select { width: 100%; font: 400 1rem var(--text); color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 0; padding: .65rem .7rem; margin-bottom: .8rem; }
 .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .count { display: flex; align-items: baseline; gap: .4rem; margin: 0; padding: .55rem 1.1rem; border-block: 1px solid var(--rule); font-size: .95rem; background: var(--card); max-width: none; }
 .count b { font-family: var(--display); font-size: 1.25rem; font-weight: 800; }
@@ -292,23 +291,23 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .club-list .empty { padding: 1.4rem 1.1rem; color: var(--ink-soft); }
 
 .map-side { position: relative; }
-.leaflet-box { height: min(44rem, 86vh); border: 1.5px solid var(--ink); border-radius: 6px; background: #cfdcd6; overflow: hidden; z-index: 0; }
+.leaflet-box { height: min(44rem, 86vh); border: 1.5px solid var(--ink); border-radius: 0; background: #cfdcd6; overflow: hidden; z-index: 0; }
 .map-wait { padding: 2rem; color: var(--ink-soft); }
-.map-hint { position: absolute; top: .7rem; left: 50%; transform: translateX(-50%); z-index: 4; margin: 0; padding: .4rem .8rem; background: var(--ink); color: var(--card); border-radius: 4px; font-size: .88rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
-.club-card { position: absolute; left: 1rem; bottom: 1rem; z-index: 5; width: min(23rem, calc(100% - 2rem)); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 1.1rem 1.2rem 1.2rem; box-shadow: 0 10px 30px rgba(15, 42, 29, .22); }
-.club-card h3 { font-size: 1.45rem; margin: 0 2rem .2rem 0; }
+.map-hint { position: absolute; top: .7rem; left: 50%; transform: translateX(-50%); z-index: 4; margin: 0; padding: .4rem .8rem; background: var(--ink); color: var(--card); border-radius: 0; font-size: .88rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.club-card { position: absolute; left: 1rem; bottom: 1rem; z-index: 5; width: min(23rem, calc(100% - 2rem)); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; padding: 1.1rem 1.2rem 1.2rem; box-shadow: 0 10px 30px rgba(15, 42, 29, .22); }
+.club-card h3 { font-size: 1.05rem; margin: 0 2rem .3rem 0; }
 .club-card p { margin: 0 0 .5rem; font-size: .97rem; }
 .club-card .status { display: flex; align-items: center; gap: .45rem; font-weight: 600; }
 .club-card .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
-.club-card .btn { padding: .6em .9em; font-size: .93rem; }
-.club-card .close { position: absolute; top: .4rem; right: .4rem; width: 2.5rem; height: 2.5rem; border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--ink); border-radius: 4px; }
+.club-card .btn { padding: .7rem .85rem; font-size: .7rem; letter-spacing: .1em; }
+.club-card .close { position: absolute; top: .4rem; right: .4rem; width: 2.5rem; height: 2.5rem; border: 0; background: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--ink); border-radius: 0; }
 .club-card .close:hover { background: var(--rough); }
 .explorer > .wrap > .fine { margin: 1rem 0 0; }
 .leaflet-container { font-family: var(--text); }
-.leaflet-tooltip { font: 600 .88rem var(--text); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; box-shadow: none; }
+.leaflet-tooltip { font: 600 .88rem var(--text); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; }
 
 /* ---------- districts: one row each, like a leaderboard ---------- */
-.district-rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.district-rows { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; overflow: hidden; }
 .district-rows li + li { border-top: 1px solid var(--rule); }
 .district-rows a { display: grid; grid-template-columns: 3.4rem 12.5rem minmax(0, 1fr) 6.2rem 9rem 9.5rem; align-items: center; column-gap: 1.3rem; padding: .7rem 1.3rem .7rem 1rem; text-decoration: none; }
 .district-rows a:hover { background: #fff; color: var(--ink); }
@@ -316,7 +315,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .thumb .land { stroke-width: 1; }
 .thumb .dot { fill: var(--ink); stroke: none; }
 .thumb .dot.done { fill: var(--fairway); }
-.d-name { font-family: var(--display); font-weight: 800; font-size: 1.75rem; letter-spacing: -.012em; line-height: 1.1; }
+.d-name { font-weight: 800; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .07em; line-height: 1.2; }
 .d-where { color: var(--ink-soft); font-size: .98rem; line-height: 1.4; }
 .d-num { font-size: .92rem; color: var(--ink-soft); white-space: nowrap; }
 .d-num b { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; margin-right: .15rem; }
@@ -334,7 +333,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 /* ---------- ledger rows: a label on the left, the entry on the right ---------- */
 .ledger { margin: 0; border-bottom: 1px solid var(--rule); }
 .ledger > div { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 5vw, 4.5rem); padding: 1.25rem 0; border-top: 1px solid var(--rule); }
-.ledger dt { font-family: var(--display); font-weight: 700; font-size: 1.16rem; line-height: 1.3; text-wrap: balance; }
+.ledger dt { font-weight: 800; font-size: .84rem; text-transform: uppercase; letter-spacing: .13em; line-height: 1.5; text-wrap: balance; }
 .ledger dd { margin: 0; max-width: 62ch; }
 .ledger .links { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; font-weight: 600; margin-top: .5rem; }
 .ledger .links a { padding: .35rem 0; text-decoration-color: var(--flag); text-decoration-thickness: 2px; text-underline-offset: .25em; }
@@ -344,8 +343,8 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 /* ---------- footer ---------- */
 .footer { background: var(--board); color: var(--card); padding-block: 3rem 2rem; font-size: .98rem; }
 .footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
-.footer-name { font-family: var(--display); font-weight: 800; font-size: 1.5rem; margin-bottom: .4rem; }
-.footer-name i { font-weight: 500; color: var(--tussock); }
+.footer-name { font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .6rem; }
+.footer-name i { font-style: normal; color: var(--tussock); }
 .footer p { max-width: 34ch; }
 .footer .help { margin-top: 1.2rem; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
@@ -355,7 +354,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 
 /* ---------- district pages ---------- */
 .district-page, .club-page { padding-block: 1.6rem clamp(2rem, 4vw, 3rem); }
-.district-page h1 { font-size: clamp(2.2rem, 4.4vw, 3.7rem); line-height: 1.03; }
+.district-page h1 { font-size: clamp(1.6rem, 3.1vw, 2.5rem); line-height: 1.14; }
 .district-page .split { align-items: center; }
 .crumbs { font-size: .92rem; color: var(--ink-soft); margin-bottom: 2.2rem; }
 .crumbs a { display: inline-block; padding: .4rem 0; }
@@ -369,14 +368,14 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .stats { overflow: hidden; }
 
 .district-table { padding-top: 0; }
-.district-table h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.district-table h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
 .jumps { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.jumps a { display: inline-block; padding: .5rem .85rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.jumps a { display: inline-block; padding: .5rem .85rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); font-weight: 600; font-size: .95rem; text-decoration: none; }
 .jumps a:hover { background: var(--ink); color: var(--card); }
 .jumps span { font-family: var(--display); font-weight: 800; margin-left: .3rem; color: var(--fairway); }
 .jumps a:hover span { color: var(--tussock); }
-.district-table h3 { margin: 2.6rem 0 .8rem; font-size: 1.5rem; font-weight: 800; scroll-margin-top: 5.5rem; }
-.district-table h3 span { font: 400 .95rem var(--text); color: var(--ink-soft); margin-left: .5rem; white-space: nowrap; }
+.district-table h3 { margin: 2.6rem 0 .8rem; font-size: 1.1rem; scroll-margin-top: 5.5rem; }
+.district-table h3 span { font: 400 .95rem var(--text); text-transform: none; letter-spacing: 0; color: var(--ink-soft); margin-left: .5rem; white-space: nowrap; }
 .clubs { width: 100%; border-collapse: collapse; background: var(--paper); border: 1.5px solid var(--ink); table-layout: fixed; }
 .clubs th, .clubs td { text-align: left; padding: .72rem 1rem; border-bottom: 1px solid var(--rule); }
 .clubs tbody tr:last-child > * { border-bottom: 0; }
@@ -393,21 +392,21 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .member { padding-block: clamp(2rem, 4vw, 2.8rem); }
 .member .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
 .member .actions { margin: 0; }
-.member h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .2em; }
+.member h2 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); margin-bottom: .3em; }
 .member p { margin: 0; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; padding-block: 2rem 3rem; }
-.pager a { font-family: var(--display); font-weight: 800; font-size: 1.5rem; text-decoration: none; padding: .3rem 0; }
+.pager a { font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; padding: .3rem 0; }
 .pager a:last-child { text-align: right; }
-.pager span { display: block; font: 400 .9rem var(--text); color: var(--ink-soft); }
+.pager span { display: block; font: 400 .9rem var(--text); text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
 
 /* ---------- club pages ---------- */
-.club-page h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.03; }
+.club-page h1 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.14; }
 .club-page .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
 .story { margin-top: 2.2rem; padding-top: 1.5rem; border-top: 1.5px solid var(--ink); }
-.story h2 { font-size: 1.6rem; }
+.story h2 { font-size: 1.2rem; }
 .club-map .island { max-height: none; }
 .club-map figcaption { margin-top: .1rem; }
-.facts { margin-top: 1.4rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
+.facts { margin-top: 1.4rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; }
 .facts > div { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1rem; padding: .6rem 1rem; }
 .facts > div:first-child { border-top: 0; }
 .facts dt { font-variant-caps: all-small-caps; letter-spacing: .06em; font-weight: 600; font-size: 1.02rem; color: var(--fairway); }
@@ -416,8 +415,8 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .kiwis img { height: 1.5rem; width: auto; }
 dt .kiwis { margin: 0 0 0 .5rem; }
 .near { margin-top: 2.6rem; }
-.near h2 { font-size: 1.6rem; }
-.near-list { list-style: none; margin: 1.2rem 0 1rem; padding: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
+.near h2 { font-size: 1.2rem; }
+.near-list { list-style: none; margin: 1.2rem 0 1rem; padding: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; }
 .near-list li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 4.5rem; gap: 1rem; align-items: center; padding: .25rem 1rem; }
 .near-list li + li { border-top: 1px solid var(--rule); }
 .near-list a { font-weight: 600; padding: .5rem 0; }
@@ -427,7 +426,7 @@ dt .kiwis { margin: 0 0 0 .5rem; }
 .lost { min-height: 55vh; display: grid; align-content: center; }
 
 /* the street map is knocked back so the pins do the talking; the satellite view is left alone */
-.leaflet-control-layers { font: 600 .88rem var(--text); color: var(--ink); border: 1.5px solid var(--ink) !important; border-radius: 4px; box-shadow: none; }
+.leaflet-control-layers { font: 600 .88rem var(--text); color: var(--ink); border: 1.5px solid var(--ink) !important; border-radius: 0; box-shadow: none; }
 .leaflet-control-layers label { margin: .15rem 0; cursor: pointer; }
 .leaflet-control-layers-list { padding: 0; margin: 0; }
 .street-tiles { filter: grayscale(.85) sepia(.14) contrast(.94) brightness(1.03); }
@@ -436,13 +435,13 @@ dt .kiwis { margin: 0 0 0 .5rem; }
 @media (max-width: 1080px) and (min-width: 701px) {
   .district-rows a { grid-template-columns: 3.4rem 11rem minmax(0, 1fr) 5.6rem 8.6rem; column-gap: 1rem; }
   .district-rows .more { display: none; }
-  .d-name { font-size: 1.55rem; }
+  .d-name { font-size: 1.05rem; }
 }
 @media (max-width: 1150px) {
   .nav-toggle { display: block; }
-  .masthead nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--card); border-bottom: 1.5px solid var(--ink); padding: .4rem var(--gap) 1.2rem; }
+  .masthead nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--board); padding: .4rem var(--gap) 1.2rem; }
   .masthead nav.open { display: flex; }
-  .masthead nav a { padding: .8rem 0; border-bottom: 1px solid var(--rule); font-size: 1.05rem; }
+  .masthead nav a { padding: .95rem 0; border-bottom: 1px solid rgba(239, 242, 233, .2); font-size: .82rem; }
   .masthead nav .nav-follow { margin-top: .9rem; text-align: center; padding: .8rem; }
 }
 @media (max-width: 1000px) {
@@ -458,9 +457,9 @@ dt .kiwis { margin: 0 0 0 .5rem; }
   /* on a phone: search first, then the map, then the list */
   .explorer-grid { grid-template-columns: 1fr; gap: 0; }
   .panel { display: contents; }
-  .filters { order: 1; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; margin-bottom: .8rem; }
+  .filters { order: 1; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; margin-bottom: .8rem; }
   .map-side { order: 2; margin-bottom: .8rem; }
-  .count { order: 3; border: 1.5px solid var(--ink); border-bottom-width: 1px; border-radius: 6px 6px 0 0; }
+  .count { order: 3; border: 1.5px solid var(--ink); border-bottom-width: 1px; border-radius: 0; }
   .club-list { order: 4; flex: none; max-height: 26rem; background: var(--paper); border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 6px 6px; }
   .leaflet-box { height: 24rem; }
   .club-card { position: relative; left: auto; bottom: auto; width: auto; margin-top: .8rem; box-shadow: none; }
@@ -473,7 +472,7 @@ dt .kiwis { margin: 0 0 0 .5rem; }
 @media (max-width: 700px) {
   .district-rows a { grid-template-columns: 3.4rem minmax(0, 1fr) auto; column-gap: .9rem; row-gap: .1rem; padding: .9rem 1rem; }
   .district-rows .thumb { grid-row: 1 / span 3; align-self: start; }
-  .d-name { grid-column: 2 / -1; font-size: 1.5rem; }
+  .d-name { grid-column: 2 / -1; font-size: 1.1rem; }
   .d-where { grid-column: 2 / -1; font-size: .93rem; }
   .d-num { grid-row: 3; }
   .d-num b { font-size: 1.2rem; }
@@ -492,8 +491,8 @@ dt .kiwis { margin: 0 0 0 .5rem; }
   .field label { border-right: 0; padding-bottom: .2rem; }
   .field input { min-height: 3rem; padding: .5rem 1.2rem .8rem 3.05rem; }
   .match-card-head span:last-child { display: none; }
-  .wordmark { font-size: 1rem; }
-  .pager a { font-size: 1.2rem; }
+  .wordmark { font-size: .8rem; letter-spacing: .09em; }
+  .pager a { font-size: .9rem; }
   .footer .wrap { grid-template-columns: 1fr; }
 
   /* club tables become stacked cards */
@@ -508,6 +507,16 @@ dt .kiwis { margin: 0 0 0 .5rem; }
   .clubs td:last-child { grid-column: 2; grid-row: 1 / span 4; align-self: center; color: var(--ink); font-weight: 600; }
   .clubs td:last-child a { display: inline-block; padding: .6rem 0; }
 }
+/* ---------- gold band, and the small headings on tables and cards ---------- */
+.board.member { background: var(--tussock); color: var(--ink); }
+.board.member a:hover { color: var(--ink); }
+.board.member .btn-flag, .board.member .btn-flag:hover { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.board.member .btn-light { border-color: var(--ink); color: var(--ink); }
+.board.member .btn-light:hover { background: var(--ink); color: var(--card); }
+.road-sign, .scorecard thead th, .scorecard tbody th, .match-card-head, .stats dt, .clubs thead th, .facts dt {
+  font-family: var(--text); font-variant-caps: normal; text-transform: uppercase; font-weight: 800; font-size: .72rem; letter-spacing: .14em;
+}
+
 /* ---------- home hero: a box over the island, then a band of figures ---------- */
 .hero2 { position: relative; display: grid; place-items: center; min-height: min(78vh, 46rem); padding: clamp(3rem, 8vw, 6rem) 1.2rem; background: #0b1626 url(../img/south-island.jpg) center 38% / cover; isolation: isolate; }
 .hero2::before { content: ""; position: absolute; inset: 0; background: rgba(11, 22, 38, .62); z-index: -1; }

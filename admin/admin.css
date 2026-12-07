@@ -1,12 +1,13 @@
 .desk { background: var(--card); min-height: 100vh; }
-.desk-top { display: flex; align-items: center; gap: 1rem; padding: .8rem clamp(1rem, 4vw, 2rem); border-bottom: 1.5px solid var(--ink); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+.desk-top { display: flex; align-items: center; gap: 1rem; padding: .8rem clamp(1rem, 4vw, 2rem); background: var(--board); position: sticky; top: 0; z-index: 5; }
 .desk-top .wordmark { font-size: 1.05rem; }
-.desk-name { font: 600 .82rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--fairway); margin-right: auto; }
-.desk-top .btn { padding: .45rem .9rem; }
+.desk-name { font: 600 .82rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--tussock); margin-right: auto; }
+.desk-top .btn { padding: .55rem .9rem; border-color: var(--card); color: var(--card); }
+.desk-top .btn:hover { background: var(--card); color: var(--board); }
 .desk-main { max-width: 40rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem) 4rem; }
 
 .desk-card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px; padding: clamp(1.2rem, 4vw, 2rem); display: grid; gap: .5rem; }
-.desk-card h1, .desk-card h2 { font-size: 1.9rem; margin: 0 0 .2rem; }
+.desk-card h1, .desk-card h2 { font-size: 1.3rem; margin: 0 0 .2rem; }
 .desk label { font-weight: 600; margin-top: .7rem; display: block; }
 .desk .hint { font-weight: 400; color: var(--ink-soft); font-size: .92rem; }
 .desk input:not([type=checkbox]), .desk select, .desk textarea { width: 100%; font: inherit; padding: .7rem .8rem; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); min-height: 2.9rem; }
