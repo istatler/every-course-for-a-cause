@@ -380,10 +380,9 @@ def island_svg(clubs, cls="island", label="", view=None, show=None, dim=None, on
     role = "group" if href else "img"   # a map of links is a group of links, not one picture
     return (
         f'<svg class="{cls}{crop}" viewBox="{vx:g} {vy:g} {vw:g} {vh:g}" role="{role}" aria-label="{esc(label)}">'
-        + (f'<clipPath id="shore"><path d="{COAST}"/></clipPath>'
-           f'<image href="{photo}" width="{MAP_W:g}" height="{MAP_H:g}" preserveAspectRatio="none" clip-path="url(#shore)"/>'
-           if photo else "")
-        + f'<path class="land" d="{COAST}"/>{"".join(out)}</svg>'
+        + (f'<image href="{photo}" width="{MAP_W:g}" height="{MAP_H:g}" preserveAspectRatio="none"/>' if photo
+           else f'<path class="land" d="{COAST}"/>')
+        + f'{"".join(out)}</svg>'
     )
 
 
