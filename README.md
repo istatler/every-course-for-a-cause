@@ -50,7 +50,7 @@ directly, the next build will overwrite them.
 
 - Club list, addresses and websites: Golf New Zealand's club directory (clubs
   with their own course). Dead links and Facebook pages were left out.
-- Pin positions and map tiles: OpenStreetMap contributors (ODbL).
+- Pin positions and street map tiles: OpenStreetMap contributors (ODbL). Satellite imagery: Esri World Imagery.
 - Coastline: Natural Earth (public domain).
 - Map library: Leaflet (BSD 2-Clause), in `assets/vendor/leaflet`.
 - Fonts: Besley and National Park, both under the SIL Open Font License. The licence

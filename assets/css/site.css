@@ -408,8 +408,11 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 
 .lost { min-height: 55vh; display: grid; align-content: center; }
 
-/* OpenStreetMap tiles, knocked back so the pins and the palette do the talking */
-.leaflet-tile-pane { filter: grayscale(.85) sepia(.14) contrast(.94) brightness(1.03); }
+/* the street map is knocked back so the pins do the talking; the satellite view is left alone */
+.leaflet-control-layers { font: 600 .88rem var(--text); color: var(--ink); border: 1.5px solid var(--ink) !important; border-radius: 4px; box-shadow: none; }
+.leaflet-control-layers label { margin: .15rem 0; cursor: pointer; }
+.leaflet-control-layers-list { padding: 0; margin: 0; }
+.street-tiles { filter: grayscale(.85) sepia(.14) contrast(.94) brightness(1.03); }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1080px) and (min-width: 701px) {

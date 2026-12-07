@@ -160,13 +160,14 @@
 
   var phone = window.matchMedia('(max-width: 900px)');
   var small = phone.matches;
+  var aerial = true;        // which base map is showing; pins need a light ring over imagery
   var mapSide = card.parentNode;
 
   function markerStyle(c, on) {
     return {
       radius: on ? 9 : (small ? 4.5 : 6),
       weight: small && !on ? 1.5 : 2,
-      color: on ? '#d63d1e' : (c.p ? '#1d5b3a' : '#14231b'),
+      color: on ? (aerial ? '#fff' : '#d63d1e') : (c.p ? (aerial ? '#fff' : '#1d5b3a') : '#14231b'),
       fillColor: on ? '#d63d1e' : (c.p ? '#1d5b3a' : '#f9faf6'),
       fillOpacity: 1
     };
@@ -321,10 +322,27 @@
     box.textContent = '';
     // On a phone a one-finger drag should scroll the page, not the map, until the map is tapped.
     map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, minZoom: 5, maxZoom: 16 });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    var imagery = L.layerGroup([
+      L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+      }),
+      L.tileLayer(esri + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 })
+    ]).addTo(map);
+    var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
+      className: 'street-tiles',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    });
+    L.control.layers({ 'Satellite': imagery, 'Map': streets }, null, { collapsed: false, position: 'topright' }).addTo(map);
+    map.on('baselayerchange', function (e) {
+      if ((e.layer === imagery) === aerial) return;   // fires once on load for the layer already showing
+      aerial = !aerial;
+      clubs.forEach(function (c) {
+        if (markers[c.id]) markers[c.id].setStyle(markerStyle(c, c.id === selected));
+      });
+    });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 
     var hint = null;
