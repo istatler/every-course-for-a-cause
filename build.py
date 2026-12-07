@@ -554,7 +554,7 @@ def main():
         "home.html", **common,
         island=island_svg(clubs, cls="island sat", photo="assets/img/south-island.jpg", label=f"Satellite view of New Zealand’s South Island with a dot for each of the {total} "
                                        f"golf clubs. {played} played so far."),
-        scorecard="".join(card), tally=tally,
+        scorecard="".join(card), tally=tally, played_n=played, played_pct=round(100 * played / total, 1),
         card_head="".join(f'<th scope="col" role="columnheader">{h}</th>' for h in heads),
         card_rows=len(heads), card_title="The card so far" if started else "The card",
         club_items="".join(club_items),

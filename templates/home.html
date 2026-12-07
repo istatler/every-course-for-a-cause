@@ -11,6 +11,11 @@
   <aside class="board tracker" aria-label="Fundraising total">
     <p class="label">Raised for {{charity}}</p>
     {{fundraiser}}
+    <div class="played">
+      <p class="label">Courses played</p>
+      <p class="raised"><b>{{played_n}} of {{total}}</b></p>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="{{total}}" aria-valuenow="{{played_n}}" aria-label="Courses played"><span style="width:{{played_pct}}%"></span></div>
+    </div>
   </aside>
 </section>
 
