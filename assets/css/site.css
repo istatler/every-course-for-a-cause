@@ -563,8 +563,7 @@ dt .kiwis { margin: 0 0 0 .5rem; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
   @keyframes fill { from { transform: scaleX(0); } }
-  @keyframes drive { from { transform: translateX(-46rem); } }
-  .van { animation: drive 2.6s .9s cubic-bezier(.2, .7, .25, 1) both; }
+  .road.rolling .van { margin-left: 0; transition: transform .25s ease-out; will-change: transform; }
   .hero2-box { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
   .hero2-box > * { animation: rise .7s .25s cubic-bezier(.2, .7, .2, 1) both; }
   .hero2-box > :nth-child(3) { animation-delay: .35s; }

@@ -38,6 +38,30 @@
     });
   }
 
+  // the campervan drives along its road as the page scrolls: at the left when the road comes
+  // into view, at the right by the time it slides under the masthead
+  var road = $('.road');
+  var van = road && $('.van', road);
+  if (van && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    road.classList.add('rolling');
+    var queued = false;
+    var driveVan = function () {
+      queued = false;
+      var top = road.getBoundingClientRect().top + window.scrollY;
+      var head = $('.masthead');
+      var from = Math.max(0, top + road.offsetHeight - window.innerHeight);
+      var to = top - (head ? head.offsetHeight : 0);
+      var p = to > from ? Math.min(1, Math.max(0, (window.scrollY - from) / (to - from))) : 0;
+      var cs = getComputedStyle(road);
+      var room = road.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - van.getBoundingClientRect().width;
+      van.style.transform = 'translateX(' + (p * room).toFixed(1) + 'px)';
+    };
+    var askDrive = function () { if (!queued) { queued = true; requestAnimationFrame(driveVan); } };
+    window.addEventListener('scroll', askDrive, { passive: true });
+    window.addEventListener('resize', askDrive);
+    driveVan();
+  }
+
   // the skip link moves focus as well as the view (and still works on the 404 page, which sets a base URL)
   var skip = $('.skip');
   var main = $('#main');
