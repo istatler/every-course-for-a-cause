@@ -1,4 +1,5 @@
-<section class="district-page wrap">
+<section class="board page-top">
+<div class="district-page wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{{name}} golf courses</span></nav>
   <div class="split">
     <div>
@@ -9,14 +10,15 @@
       <dl class="stats">{{stats}}</dl>
       <p class="actions">
         <a class="btn btn-flag" href="../#district={{slug}}">Open the course map</a>
-        <a class="btn" href="../#cause">Support {{charity}}</a>
+        <a class="btn btn-light" href="../#cause">Support {{charity}}</a>
       </p>
     </div>
-    <figure class="hero-map small">
-      {{island}}
-      <figcaption><span class="key"><span class="pin todo"></span>to play <span class="pin done"></span>played</span></figcaption>
+    <figure class="page-map">
+      <div id="mini-map" class="leaflet-box mini" data-root="../" data-district="{{name}}" role="region" aria-label="Satellite map of the {{n}} golf clubs in the {{name}} district"><p class="map-wait">Loading the map…</p></div>
+      <figcaption><span class="key"><span class="pin todo"></span>to play <span class="pin done"></span>played</span> <span class="key">Pick a pin to open that club’s page.</span></figcaption>
     </figure>
   </div>
+</div>
 </section>
 
 <section class="wrap district-table">

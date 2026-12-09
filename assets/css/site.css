@@ -76,7 +76,7 @@ body {
 img, svg { max-width: 100%; }
 a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
 a:hover { color: var(--fairway); }
-:focus-visible { outline: 3px solid var(--flag); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--tussock); outline-offset: 3px; border-radius: 2px; }
 p { margin: 0 0 1.1em; max-width: 62ch; }
 b, strong { font-weight: 600; }
 
@@ -171,8 +171,8 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .sat image { filter: brightness(1.2) saturate(1.08); }
 .dot.done { fill: var(--fairway); stroke: var(--fairway); }
 .dot.dim { fill: none; stroke: var(--ink); opacity: .2; }
-.dot[data-id]:hover, .island a:hover .dot, .island a:focus-visible .dot { fill: var(--flag); stroke: var(--flag); transform: scale(1.5); }
-.dot.on { fill: var(--flag); stroke: var(--flag); transform: scale(1.6); }
+.dot[data-id]:hover, .island a:hover .dot, .island a:focus-visible .dot { fill: #fff; stroke: var(--board); transform: scale(1.5); }
+.dot.on { fill: #fff; stroke: var(--board); transform: scale(1.6); }
 .island a { outline: 0; }
 .place { font-family: var(--text); font-weight: 600; fill: var(--ink-soft); letter-spacing: .01em; pointer-events: none; }
 /* a zoomed-in piece of the map sits in a frame, with the sea left as paper */
@@ -189,7 +189,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 
 .pin { display: inline-block; width: .72rem; height: .72rem; border-radius: 50%; border: 1.6px solid var(--ink); background: var(--paper); flex: none; }
 .pin.done { background: var(--fairway); border-color: var(--fairway); }
-.pin.on { background: var(--flag); border-color: var(--flag); }
+.pin.on { background: #fff; border-color: #fff; box-shadow: 0 0 0 2.5px var(--board), 0 0 0 4px #fff; margin-inline: .3rem; }
 .follow-line { margin: 1.4rem 0 0; font-size: .98rem; color: var(--ink-soft); }
 
 /* ---------- the campervan ---------- */
@@ -367,7 +367,7 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .stats dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1.15; font-variant-numeric: lining-nums; }
 .stats { overflow: hidden; }
 
-.district-table { padding-top: 0; }
+.district-table { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .district-table h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
 .jumps { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .jumps a { display: inline-block; padding: .5rem .85rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); font-weight: 600; font-size: .95rem; text-decoration: none; }
@@ -507,6 +507,23 @@ dt .kiwis { margin: 0 0 0 .5rem; }
   .clubs td:last-child { grid-column: 2; grid-row: 1 / span 4; align-self: center; color: var(--ink); font-weight: 600; }
   .clubs td:last-child a { display: inline-block; padding: .6rem 0; }
 }
+/* ---------- district and club pages open on a navy band with the satellite map ---------- */
+.page-top { padding-block: 0; }
+.page-top .crumbs, .page-top .key { color: #bcc6d4; }
+.page-top .crumbs span[aria-hidden] { color: rgba(239, 242, 233, .35); }
+.page-top .key .pin.todo { border-color: var(--ink); }
+.page-top .btn:not(.btn-flag) { border-color: var(--card); color: var(--card); }
+.page-top .btn:not(.btn-flag):hover { background: var(--card); color: var(--board); }
+.page-top .stats, .page-top .facts, .page-top .near-list { color: var(--ink); border-color: var(--paper); }
+.page-top .stats a:hover, .page-top .facts a:hover, .page-top .near-list a:hover { color: var(--fairway); }
+.page-top .story { border-top-color: rgba(239, 242, 233, .35); }
+.page-map { margin: 0; position: relative; }
+.page-map figcaption { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+.leaflet-box.mini { height: min(30rem, 70vh); border-color: rgba(239, 242, 233, .45); }
+.club-page .leaflet-box.mini { height: 24rem; }
+.club-page .page-map { margin-bottom: 1.4rem; }
+.club-page .facts { margin-top: 0; }
+
 /* ---------- gold band, and the small headings on tables and cards ---------- */
 .board.member { background: var(--tussock); color: var(--ink); }
 .board.member a:hover { color: var(--ink); }

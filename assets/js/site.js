@@ -50,6 +50,122 @@
     });
   }
 
+  /* ---------- maps: the explorer on the home page and the small maps on district and club pages ---------- */
+  var phone = window.matchMedia('(max-width: 900px)');
+  var small = phone.matches;
+  var aerial = true;        // which base map is showing; pins need a light ring over imagery
+
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+
+  // the chosen club stays white: it gets bigger and takes a navy ring
+  function markerStyle(c, on) {
+    return {
+      radius: on ? 10 : (small ? 4.5 : 6),
+      weight: on ? 4 : (small ? 1.5 : 2),
+      color: on ? '#10233f' : (c.p ? (aerial ? '#fff' : '#1d5b3a') : '#14231b'),
+      fillColor: on ? '#fff' : (c.p ? '#1d5b3a' : '#f9faf6'),
+      opacity: 1,
+      fillOpacity: 1
+    };
+  }
+
+  function loadLeaflet(root, ready, failed) {
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = root + 'assets/vendor/leaflet/leaflet.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = root + 'assets/vendor/leaflet/leaflet.js';
+    js.onload = ready;
+    js.onerror = failed;
+    document.head.appendChild(js);
+  }
+
+  // restyle() is called when someone switches between the satellite view and the street map
+  function makeMap(box, restyle) {
+    var touch = L.Browser.mobile;
+    box.textContent = '';
+    // On a phone a one-finger drag should scroll the page, not the map, until the map is tapped.
+    var map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, minZoom: 5, maxZoom: 18 });
+    var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    var imagery = L.layerGroup([
+      L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+      }),
+      L.tileLayer(esri + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 })
+    ]).addTo(map);
+    var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      className: 'street-tiles',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    });
+    L.control.layers({ 'Satellite': imagery, 'Map': streets }, null, { collapsed: false, position: 'topright' }).addTo(map);
+    map.on('baselayerchange', function (e) {
+      if ((e.layer === imagery) === aerial) return;   // fires once on load for the layer already showing
+      aerial = !aerial;
+      restyle();
+    });
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+
+    var hint = null;
+    if (touch) {
+      hint = el('p', 'Tap the map to move it', 'map-hint');
+      box.parentNode.appendChild(hint);
+    }
+    map.on('click', function () {
+      map.scrollWheelZoom.enable();
+      map.dragging.enable();
+      if (hint) { hint.remove(); hint = null; }
+    });
+    // Rest the pointer on the map and the scroll wheel zooms it; passing over it while scrolling the page doesn't.
+    var dwell = null;
+    // (mousemove, not mouseenter: the pointer is often already over the map when it finishes loading)
+    box.addEventListener('mousemove', function () {
+      if (dwell || map.scrollWheelZoom.enabled()) return;
+      dwell = setTimeout(function () { map.scrollWheelZoom.enable(); }, 250);
+    });
+    box.addEventListener('mouseleave', function () { clearTimeout(dwell); dwell = null; map.scrollWheelZoom.disable(); });
+    return map;
+  }
+
+  // District and club pages: the same satellite map, framed on that district or zoomed in on that course.
+  var mini = $('#mini-map');
+  if (mini && window.CLUBS) {
+    loadLeaflet(mini.dataset.root, function () {
+      var here = mini.dataset.club;
+      var district = mini.dataset.district;
+      var pins = [];
+      var frame = [];
+      var style = function (c) {
+        var s = markerStyle(c, c.id === here);
+        if (district && c.d !== district) { s.opacity = 0.5; s.fillOpacity = 0.5; }
+        return s;
+      };
+      var m = makeMap(mini, function () { pins.forEach(function (p) { p.pin.setStyle(style(p.c)); }); });
+      var mine = null;
+      window.CLUBS.forEach(function (c) {
+        var pin = L.circleMarker(c.ll, style(c));
+        pin.bindTooltip(c.n, { direction: 'top', offset: [0, -6] });
+        if (c.id === here) mine = pin;
+        else pin.on('click', function () { location.href = mini.dataset.root + c.u; });
+        pin.addTo(m);
+        pins.push({ c: c, pin: pin });
+        if (c.d === district) frame.push(c.ll);
+      });
+      if (mine) { m.setView(mine.getLatLng(), 16); mine.bringToFront(); }
+      else m.fitBounds(L.latLngBounds(frame).pad(0.06));
+    }, function () {
+      mini.textContent = '';
+      mini.appendChild(el('p', 'The map couldn’t load. Each club still has a directions link.', 'map-wait'));
+    });
+  }
+
   var list = $('#club-list');
   var heroMap = $('.hero-map');
 
@@ -83,7 +199,13 @@
     if (mWhen.value.trim()) parts.push('I’m free: ' + mWhen.value.trim() + '.');
     return parts.join(' ');
   }
-  function refreshMatch() { mPreview.textContent = matchMessage(); }
+  var mMail = $('#m-mail');
+  var mailTo = mMail ? mMail.href.split('?')[0] : '';
+  function refreshMatch() {
+    mPreview.textContent = matchMessage();
+    if (mMail) mMail.href = mailTo + '?subject=' + encodeURIComponent('A match for Every Course for a Cause') + '&body=' + encodeURIComponent(matchMessage());
+  }
+  refreshMatch();
   [mClub, mHcp, mWhen].forEach(function (i) { i.addEventListener('input', refreshMatch); });
 
   $('#match-card').addEventListener('submit', function (e) {
@@ -176,31 +298,11 @@
     }
   }
 
-  var phone = window.matchMedia('(max-width: 900px)');
-  var small = phone.matches;
-  var aerial = true;        // which base map is showing; pins need a light ring over imagery
   var mapSide = card.parentNode;
-
-  function markerStyle(c, on) {
-    return {
-      radius: on ? 9 : (small ? 4.5 : 6),
-      weight: small && !on ? 1.5 : 2,
-      color: on ? (aerial ? '#fff' : '#d63d1e') : (c.p ? (aerial ? '#fff' : '#1d5b3a') : '#14231b'),
-      fillColor: on ? '#d63d1e' : (c.p ? '#1d5b3a' : '#f9faf6'),
-      fillOpacity: 1
-    };
-  }
 
   function niceDate(iso) {
     var d = new Date(iso + 'T12:00:00');
     return d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-
-  function el(tag, text, cls) {
-    var n = document.createElement(tag);
-    if (text) n.textContent = text;
-    if (cls) n.className = cls;
-    return n;
   }
 
   function showCard(c) {
@@ -323,65 +425,17 @@
     }
     if (loading) return;
     loading = true;
-    var css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = 'assets/vendor/leaflet/leaflet.css';
-    document.head.appendChild(css);
-    var js = document.createElement('script');
-    js.src = 'assets/vendor/leaflet/leaflet.js';
-    js.onload = startMap;
-    js.onerror = function () {
+    loadLeaflet('', startMap, function () {
       wait.textContent = 'The map couldn’t load. The club list still works, and every club page has a directions link.';
-    };
-    document.head.appendChild(js);
+    });
   }
 
   function startMap() {
-    var touch = L.Browser.mobile;
-    box.textContent = '';
-    // On a phone a one-finger drag should scroll the page, not the map, until the map is tapped.
-    map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25, minZoom: 5, maxZoom: 18 });
-    var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
-    var imagery = L.layerGroup([
-      L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19,
-        attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
-      }),
-      L.tileLayer(esri + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 })
-    ]).addTo(map);
-    var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      className: 'street-tiles',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    });
-    L.control.layers({ 'Satellite': imagery, 'Map': streets }, null, { collapsed: false, position: 'topright' }).addTo(map);
-    map.on('baselayerchange', function (e) {
-      if ((e.layer === imagery) === aerial) return;   // fires once on load for the layer already showing
-      aerial = !aerial;
+    map = makeMap(box, function () {
       clubs.forEach(function (c) {
         if (markers[c.id]) markers[c.id].setStyle(markerStyle(c, c.id === selected));
       });
     });
-    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-
-    var hint = null;
-    if (touch) {
-      hint = el('p', 'Tap the map to move it', 'map-hint');
-      box.parentNode.appendChild(hint);
-    }
-    map.on('click', function () {
-      map.scrollWheelZoom.enable();
-      map.dragging.enable();
-      if (hint) { hint.remove(); hint = null; }
-    });
-    // Rest the pointer on the map and the scroll wheel zooms it; passing over it while scrolling the page doesn't.
-    var dwell = null;
-    // (mousemove, not mouseenter: the pointer is often already over the map when it finishes loading)
-    box.addEventListener('mousemove', function () {
-      if (dwell || map.scrollWheelZoom.enabled()) return;
-      dwell = setTimeout(function () { map.scrollWheelZoom.enable(); }, 250);
-    });
-    box.addEventListener('mouseleave', function () { clearTimeout(dwell); dwell = null; map.scrollWheelZoom.disable(); });
 
     clubs.forEach(function (c) {
       var m = L.circleMarker(c.ll, markerStyle(c, false));

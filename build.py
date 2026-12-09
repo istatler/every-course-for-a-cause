@@ -25,6 +25,7 @@ VER = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ("assets/js/site.js
 CHAPTER = json.loads((ROOT / "data" / "chapter.json").read_text(encoding="utf-8"))
 INSTAGRAM = CHAPTER["social"]["instagram"]
 INSTAGRAM_DM = CHAPTER["social"]["instagram_dm"]
+EMAIL = CHAPTER["social"].get("email") or ""
 YOUTUBE = CHAPTER["social"]["youtube"]
 CHARITY = CHAPTER["charity"]["name"]
 BETTERMAN = CHAPTER["charity"]["url"]
@@ -454,7 +455,7 @@ def main():
 
     common = dict(
         total=total, played=played, nine=nine, eighteen=eighteen, year=today.year,
-        instagram=INSTAGRAM, instagram_dm=INSTAGRAM_DM, youtube=YOUTUBE, betterman=BETTERMAN,
+        instagram=INSTAGRAM, instagram_dm=INSTAGRAM_DM, youtube=YOUTUBE, betterman=BETTERMAN, email=EMAIL,
         ver=VER, charity=CHARITY, charity_about=CHAPTER["charity"]["about"], chapter=CHAPTER["chapter"],
         place=CHAPTER["place"], starts=CHAPTER["starts"], helpline=CHAPTER["helpline"],
         match_rule=MATCH_RULE, fundraiser=fundraiser_html(),
@@ -657,7 +658,7 @@ def main():
             "base.html", **common, root="../", home="../",
             title=esc(title), description=desc_d, og_title=esc(d["h1"]),
             head=head_tags(url, ld_d), content=page,
-            scripts=f'<script src="../assets/js/site.js?v={VER}" defer></script>',
+            scripts=f'<script src="../assets/js/clubs.js?v={VER}" defer></script><script src="../assets/js/site.js?v={VER}" defer></script>',
         ))
 
         # ---------- a page for every club ----------
@@ -744,7 +745,7 @@ def main():
             x, y = xy(c["lat"], c["lng"])
             view = (round(x - 75, 1), round(y - 89, 1), 150, 178)
             page_c = render(
-                "club.html", **common, name=esc(c["name"]), short=esc(short(c)), district=name, slug=slug,
+                "club.html", **common, name=esc(c["name"]), short=esc(short(c)), club_id=c["id"], district=name, slug=slug,
                 area=c["area"], n=n,
                 lead=lead, story=story, near_title=near_title,
                 facts="".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts),
@@ -762,7 +763,7 @@ def main():
                 title=esc(c_title), description=esc(c_desc),
                 og_title=esc(f'{c["name"]}: one of {total} South Island golf clubs'),
                 head=head_tags(c_url, ld_c), content=page_c,
-                scripts=f'<script src="../../assets/js/site.js?v={VER}" defer></script>',
+                scripts=f'<script src="../../assets/js/clubs.js?v={VER}" defer></script><script src="../../assets/js/site.js?v={VER}" defer></script>',
             ))
 
     # ---------- 404 and sitemap ----------

@@ -1,4 +1,5 @@
-<section class="club-page wrap">
+<section class="board page-top">
+<div class="club-page wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">{{district}} golf courses</a> <span aria-hidden="true">/</span> <span aria-current="page">{{name}}</span></nav>
   <div class="split">
     <div>
@@ -13,13 +14,14 @@
       </div>
     </div>
     <div>
-      <figure class="hero-map club-map">
-        {{island}}
+      <figure class="page-map">
+        <div id="mini-map" class="leaflet-box mini" data-root="../../" data-club="{{club_id}}" role="region" aria-label="Satellite map of {{name}} and the golf clubs around it"><p class="map-wait">Loading the map…</p></div>
         <figcaption><span class="key"><span class="pin on"></span>{{short}} <span class="pin todo"></span>other clubs</span></figcaption>
       </figure>
       <dl class="ledger facts">{{facts}}</dl>
     </div>
   </div>
+</div>
 </section>
 
 <nav class="pager wrap" aria-label="Other {{district}} clubs">
