@@ -193,8 +193,9 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .follow-line { margin: 1.4rem 0 0; font-size: .98rem; color: var(--ink-soft); }
 
 /* ---------- the campervan ---------- */
-.road { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); padding-left: clamp(.5rem, 5vw, 4.5rem); border-bottom: 2px dashed rgba(20, 35, 27, .45); color: var(--ink); }
-.van { width: 5.4rem; height: auto; flex: none; margin-bottom: -4px; }
+.road { max-width: 66rem; margin: 0 auto; padding: 0 1.2rem; color: var(--ink); overflow: hidden; }
+.road::after { content: ""; display: block; border-bottom: 2px dashed rgba(20, 35, 27, .5); margin-bottom: 1.1rem; }
+.van { display: block; width: 5.4rem; height: auto; margin: 0 0 -4px 68%; }
 .road-sign { font-family: var(--display); font-variant-caps: all-small-caps; font-weight: 600; letter-spacing: .075em; font-size: 1.02rem; line-height: 1.1; color: var(--fairway); text-align: right; padding-bottom: .55rem; }
 
 /* ---------- the scorecard strip ---------- */
@@ -551,7 +552,7 @@ dt .kiwis { margin: 0 0 0 .5rem; }
 .btn-ghost { border-color: rgba(239, 242, 233, .7); color: var(--card); }
 .btn-ghost:hover { background: var(--card); color: var(--board); }
 .hero2-strip { background: var(--tussock); color: var(--ink); }
-.hero2-strip ul { list-style: none; margin: 0 auto; padding: 1.5rem 1.2rem; max-width: 66rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; }
+.hero2-strip ul { list-style: none; margin: 0 auto; padding: 1.5rem 1.2rem .6rem; max-width: 66rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; }
 .hero2-strip span { display: block; font: 800 .74rem var(--text); text-transform: uppercase; letter-spacing: .16em; margin-bottom: .25rem; }
 .hero2-strip b { font: 800 clamp(1.3rem, 3vw, 2rem)/1.1 var(--display); }
 .giving { border-top: 1px solid rgba(239, 242, 233, .25); margin-top: 1.4rem; padding-top: 1.2rem; }
@@ -562,6 +563,8 @@ dt .kiwis { margin: 0 0 0 .5rem; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
   @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes drive { from { transform: translateX(-46rem); } }
+  .van { animation: drive 2.6s .9s cubic-bezier(.2, .7, .25, 1) both; }
   .hero2-box { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
   .hero2-box > * { animation: rise .7s .25s cubic-bezier(.2, .7, .2, 1) both; }
   .hero2-box > :nth-child(3) { animation-delay: .35s; }
